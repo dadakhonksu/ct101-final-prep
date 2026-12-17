@@ -8,3 +8,6 @@ Practice site for the CT101 (Computer Skills & AI) final exam, chapters 3–6: P
 - Cheat sheet
 
 Open: https://dadakhonksu.github.io/ct101-final-prep/
+
+## بالعربي
+موقع مراجعة للاختبار النهائي لمقرر تقن 101 (مهارات الحاسب الآلي والذكاء الاصطناعي): اختبارات تجريبية، تدريب حسب الفصل، ملخص، وبحث بالعربي والإنجليزي.

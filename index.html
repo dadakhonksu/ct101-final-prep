@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CT101 Final — Mock Exams</title>
+<title>CT101 Final — Mock Exams | مراجعة الاختبار النهائي مهارات الحاسب والذكاء الاصطناعي</title>
+<meta name="description" content="CT101 final exam practice (KSU): 322 questions on PowerPoint, Python, AI, generative AI and agents. مراجعة وأسئلة تجريبية للاختبار النهائي لمقرر تقن 101 مهارات الحاسب الآلي والذكاء الاصطناعي، جامعة الملك سعود: بوربوينت، بايثون، الخوارزميات، الذكاء الاصطناعي، هندسة الأوامر والوكلاء.">
+<meta name="keywords" content="CT101, CT 101, تقن 101, مهارات الحاسب الآلي, الذكاء الاصطناعي, اختبار نهائي, اختبار تجريبي, جامعة الملك سعود, السنة الأولى المشتركة, بوربوينت, بايثون, خوارزميات, مخطط انسيابي, هندسة الأوامر, وكلاء الذكاء الاصطناعي, KSU, mock exam">
+<meta property="og:title" content="CT101 Final — Mock Exams | اختبار تجريبي تقن 101">
+<meta property="og:description" content="322 practice questions for the CT101 final (chapters 3–6). أسئلة تجريبية للاختبار النهائي مع البحث بالعربي.">
+<style>.ar{direction:rtl;font-family:"Segoe UI",Tahoma,sans-serif}</style>
 <script>{const t=localStorage.getItem('ct101.theme');if(t==='"light"'||t==='"dark"')document.documentElement.dataset.theme=JSON.parse(t)}</script>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--muted:#5d6b78;--line:#dde3e8;--accent:#2952cc;--accent-soft:#e6ecfb;
@@ -73,6 +78,7 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;
     <button data-v="practice">Practice</button>
     <button data-v="mistakes">Mistakes</button>
     <button data-v="sheet">Cheat sheet</button>
+    <button data-v="search">Search · بحث</button>
   </nav>
   <span style="flex:1"></span>
   <span id="clock" class="timer"></span>
@@ -81,6 +87,7 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;
 <main id="app"></main>
 
 <script src="bank.js"></script>
+<script src="glossary.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const app = $('#app');
@@ -248,8 +255,8 @@ function renderPractice(){
   if(shown){$('#nx').onclick=()=>{pr.cur++;renderPractice()};$('#nx').focus();}
 }
 document.addEventListener('keydown',e=>{
-  const k=e.key.toUpperCase(); if(!'ABCD'.includes(k)||e.ctrlKey||e.altKey||e.target.tagName==='SELECT')return;
-  const b=app.querySelectorAll('.opt:not([disabled])')['ABCD'.indexOf(k)]; if(b)b.click();
+  const k=e.key.toUpperCase(); if(!'ABCD'.includes(k)||e.ctrlKey||e.altKey||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  const b=app.querySelectorAll('button.opt:not([disabled])')['ABCD'.indexOf(k)]; if(b)b.click();
 });
 
 // ---------- CHEAT SHEET ----------
@@ -312,8 +319,73 @@ function sheet(){
   <li>Limits: data quality, ethics and safety, reliability, <b>distributional shift</b> (real data ≠ training data), need for <b>human oversight</b></li></ul></div>`;
 }
 
+// ---------- SEARCH (Arabic + English) ----------
+// Arabic text is normalized (no diacritics, one form of alef, ة→ه, ى→ي) so spelling variants still match.
+const normAr = s => s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+const isAr = s => /[\u0600-\u06FF]/.test(s);
+const GL = GLOSSARY.map(([ar,en])=>({ar, arN:ar.map(normAr), en}));
+const hay = q => (q.q+' \n '+q.o.join(' \n ')+' \n '+q.e+' \n '+(q.code||'')).toLowerCase();
+// Short words like "in", "or", "is" must match as whole words, or they would hit almost every question.
+const kwTest = k => { const lk=k.toLowerCase(); return /^[a-z0-9 .-]+$/i.test(k) ? (h=>new RegExp('(^|[^a-z0-9])'+lk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])').test(h)) : (h=>h.includes(lk)); };
+function runSearch(raw){
+  const query = raw.trim(); if(!query) return {hits:[],terms:[]};
+  let kws=[], terms=[];
+  if(isAr(query)){
+    const nq = normAr(query);
+    // Match the whole phrase first; if nothing matches, try each word separately.
+    // An exact term wins. Otherwise keep the most specific matches: drop an entry whose matched
+    // term is only a piece of another matched term (e.g. "شريحة" inside "الشريحة الرئيسية").
+    const matchEntries = t => {
+      const exact = GL.filter(g=>g.arN.includes(t)); if(exact.length) return exact;
+      const m = GL.map(g=>({g, best:g.arN.filter(a=>(a.includes(t)&&t.length>=2)||(t.includes(a)&&a.length>=3)).sort((x,y)=>y.length-x.length)[0]})).filter(x=>x.best);
+      return m.filter(x=>!m.some(y=>y!==x && y.best!==x.best && y.best.includes(x.best) && t.includes(y.best))).map(x=>x.g);
+    };
+    let ents = matchEntries(nq);
+    if(!ents.length) ents = [...new Set(nq.split(' ').filter(w=>w.length>=2).flatMap(matchEntries))];
+    ents.forEach(g=>{terms.push({ar:g.ar[0],en:g.en}); kws.push(...g.en);});
+    const latin = query.match(/[A-Za-z0-9_+*/%=<>!#.()-]{2,}/g); if(latin) kws.push(...latin);
+  } else kws = [query];
+  kws=[...new Set(kws)];
+  const tests = kws.map(k=>({k,t:kwTest(k)}));
+  const englishWords = !isAr(query) ? query.toLowerCase().split(/\s+/).filter(Boolean) : null;
+  // Weight by where the match is: question 3, correct answer 2, explanation/code 1, a wrong option only 0.3.
+  const hits = BANK.map(q=>{ const parts=[[q.q,3],[q.o[q.a],2],[q.e+' '+(q.code||''),1],[q.o.filter((_,i)=>i!==q.a).join(' \n '),.3]].map(([s,w])=>[s.toLowerCase(),w]);
+      let score = 0; for(const x of tests) score += Math.max(0,...parts.filter(([s])=>x.t(s)).map(([,w])=>w));
+      if(englishWords && !score && englishWords.length>1 && englishWords.every(w=>hay(q).includes(w))) score=1; // all words, any order
+      return {q,score}; })
+    .filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.q.c-b.q.c).map(x=>x.q);
+  return {hits,terms};
+}
+let lastSearch='';
+function search(){
+  stopClock();
+  app.innerHTML=`<div class="card"><h2>Search · <span class="ar">بحث</span></h2>
+  <p class="muted" style="margin-top:0">Type in Arabic or English to find every question on a topic, with its answer. <span class="ar" style="display:block">اكتب بالعربي أو بالإنجليزي، مثل: حلقة، شرط، تحريك، انتقال، الشريحة الرئيسية، فرط التخصيص، هلوسة، وكيل</span></p>
+  <input id="sq" dir="auto" autocomplete="off" placeholder="مثال: حلقة  /  e.g. loop" value="${esc(lastSearch)}" style="width:100%;font:inherit;font-size:17px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)">
+  <div class="row small" style="margin-top:10px">${['حلقة','دالة','شرط','قائمة','تحريك','انتقال','عرض الشرائح','الشريحة الرئيسية','مخطط انسيابي','تصنيف','فرط التخصيص','هلوسة','موجه','وكيل','سدايا'].map(t=>`<button class="btn ar" style="padding:4px 10px;font-size:14px" data-t="${t}">${t}</button>`).join('')}</div>
+  </div><div id="sres"></div>`;
+  const inp=$('#sq'); let timer;
+  const show=()=>{ lastSearch=inp.value; const {hits,terms}=runSearch(inp.value), box=$('#sres');
+    if(!inp.value.trim()){box.innerHTML='';return;}
+    const chips = terms.length?`<div class="small" style="margin-bottom:8px">${terms.map(t=>`<span class="tag"><span class="ar">${esc(t.ar)}</span> → ${esc(t.en.join(', '))}</span>`).join(' ')}</div>`:'';
+    if(!hits.length){box.innerHTML=`<div class="card">${chips}<p>No questions found. <span class="ar">لا توجد نتائج — جرّب كلمة أخرى أو اكتبها بالإنجليزي.</span></p></div>`;return;}
+    const shown=hits.slice(0,60);
+    box.innerHTML=`<div class="card">${chips}<div class="row"><b>${hits.length} question${hits.length>1?'s':''} found</b> <span class="ar muted">· ${hits.length} سؤال</span><span style="flex:1"></span>
+      <button class="btn primary" id="sprac">Practise these (${hits.length})</button></div></div>`+
+      shown.map(q=>`<div class="card"><div><span class="tag ${q.t==='P'?'p':''}">${q.t==='P'?'Practical':'Theory'}</span><span class="tag">${CH[q.c]}</span></div>
+        <div class="q">${esc(q.q)}</div>${q.code?`<pre class="code">${esc(q.code)}</pre>`:''}
+        <div class="opt right${q.code?' mono':''}" style="cursor:default"><span class="k">✓</span><span>${esc(q.o[q.a])}</span></div>
+        <div class="exp">${esc(q.e)}</div></div>`).join('')+
+      (hits.length>60?`<p class="muted small">Showing the first 60. Click "Practise these" to go through all ${hits.length}.</p>`:'');
+    $('#sprac').onclick=()=>startPractice(shuffle(hits),'Practice');
+  };
+  inp.oninput=()=>{clearTimeout(timer);timer=setTimeout(show,150)};
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.t;show();});
+  inp.focus(); show();
+}
+
 // ---------- routing ----------
-const views={home,mock:mockSetup,practice:practiceSetup,mistakes,sheet};
+const views={home,mock:mockSetup,practice:practiceSetup,mistakes,sheet,search};
 function go(v){
   if(exam&&!exam.done){ if(!confirm('Leave the running mock exam? Your answers will be lost.'))return; exam=null; }
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
