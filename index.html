@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CT101 Final — Mock Exams</title>
+<script>{const t=localStorage.getItem('ct101.theme');if(t==='"light"'||t==='"dark"')document.documentElement.dataset.theme=JSON.parse(t)}</script>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--muted:#5d6b78;--line:#dde3e8;--accent:#2952cc;--accent-soft:#e6ecfb;
 --good:#15803d;--good-soft:#e5f5ea;--bad:#b91c1c;--bad-soft:#fbe8e8;--warn:#b45309;--warn-soft:#fdf1e2;--code:#0f172a;--codefg:#e2e8f0}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#1c2850;
---good:#4ade80;--good-soft:#123122;--bad:#f87171;--bad-soft:#3a1717;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#1c2850;
+--good:#4ade80;--good-soft:#123122;--bad:#f87171;--bad-soft:#3a1717;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#1c2850;
+--good:#4ade80;--good-soft:#123122;--bad:#f87171;--bad-soft:#3a1717;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.filter{display:flex;gap:6px;margin-top:10px}
+@media (max-width:560px){.bar h1{font-size:15px;width:100%}nav button{padding:6px 9px;font-size:13px}main{padding:14px 10px 60px}.card{padding:14px}.q{font-size:16px}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
 header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
@@ -69,6 +76,7 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;
   </nav>
   <span style="flex:1"></span>
   <span id="clock" class="timer"></span>
+  <button id="theme" class="theme" title="Switch theme"></button>
 </div></header>
 <main id="app"></main>
 
@@ -173,7 +181,7 @@ function renderMock(){
     <button class="btn" id="next" ${exam.cur<N-1?'':'disabled'}>Next →</button>
     ${exam.done?'':`<button class="btn" id="flag">${it.flag?'Unflag':'⚑ Flag'}</button>`}
     <span style="flex:1"></span>
-    ${exam.done?`<button class="btn primary" onclick="go('mock')">New mock</button>`:`<button class="btn primary" id="submit">Submit (${answered}/${N})</button>`}
+    ${exam.done?`<button class="btn" id="nextWrong" ${exam.items.some((x,i)=>i>exam.cur&&x.pick!==x.q.a)?'':'disabled'}>Next wrong →</button><button class="btn primary" onclick="go('mock')">New mock</button>`:`<button class="btn primary" id="submit">Submit (${answered}/${N})</button>`}
    </div></div>
    <div class="card"><div class="small muted">${exam.done?'Green = correct, red = wrong':'Questions 1–25 theory, 26–50 practical. Orange underline = flagged'}</div>
    <div class="grid">${exam.items.map((x,i)=>`<button data-i="${i}" class="${i===exam.cur?'cur ':''}${exam.done?(x.pick===x.q.a?'ok':'no'):((x.pick!=null?'ans ':'')+(x.flag?'flag':''))}">${i+1}</button>`).join('')}</div></div>
@@ -181,6 +189,7 @@ function renderMock(){
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.oi; if(exam.cur<N-1&&!it.flag){exam.cur++;} renderMock();});
   app.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{exam.cur=+b.dataset.i;renderMock()});
   $('#prev').onclick=()=>{exam.cur--;renderMock()}; $('#next').onclick=()=>{exam.cur++;renderMock()};
+  if(exam.done) $('#nextWrong').onclick=()=>{exam.cur=exam.items.findIndex((x,i)=>i>exam.cur&&x.pick!==x.q.a);renderMock()};
   if(!exam.done){ $('#flag').onclick=()=>{it.flag=!it.flag;renderMock()};
     $('#submit').onclick=()=>{const left=N-answered, fl=exam.items.filter(x=>x.flag).length;
       if((left||fl)&&!confirm(`${left} unanswered, ${fl} flagged. Submit anyway?`))return; submitMock();}; }
@@ -306,11 +315,18 @@ function sheet(){
 // ---------- routing ----------
 const views={home,mock:mockSetup,practice:practiceSetup,mistakes,sheet};
 function go(v){
-  if(exam&&!exam.done&&timerId&&v!=='mock'&&!confirm('Leave the running mock exam? Your answers will be lost.'))return;
+  if(exam&&!exam.done){ if(!confirm('Leave the running mock exam? Your answers will be lost.'))return; exam=null; }
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   views[v](); window.scrollTo({top:0});
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+addEventListener('beforeunload',e=>{if(exam&&!exam.done){e.preventDefault();e.returnValue='';}});
+// Theme: Auto (follows the device) → Light → Dark
+const THEMES=['auto','light','dark'], LABEL={auto:'◐ Auto',light:'☀ Light',dark:'☾ Dark'};
+function applyTheme(t){ if(t==='auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme=t;
+  store.set('theme',t); $('#theme').textContent=LABEL[t]; }
+$('#theme').onclick=()=>applyTheme(THEMES[(THEMES.indexOf(store.get('theme','auto'))+1)%3]);
+applyTheme(store.get('theme','auto'));
 home();
 </script>
 </body>
