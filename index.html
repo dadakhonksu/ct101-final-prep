@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CT101 Final — Mock Exams</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--muted:#5d6b78;--line:#dde3e8;--accent:#2952cc;--accent-soft:#e6ecfb;
+--good:#15803d;--good-soft:#e5f5ea;--bad:#b91c1c;--bad-soft:#fbe8e8;--warn:#b45309;--warn-soft:#fdf1e2;--code:#0f172a;--codefg:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#1c2850;
+--good:#4ade80;--good-soft:#123122;--bad:#f87171;--bad-soft:#3a1717;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:900px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 16px;flex-wrap:wrap}
+.bar h1{font-size:17px;margin:0 12px 0 0;white-space:nowrap}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:none;color:var(--muted);padding:7px 12px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{max-width:900px;margin:auto;padding:20px 16px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+h2{font-size:20px;margin:0 0 6px} h3{font-size:16px;margin:16px 0 6px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 16px;border-radius:9px;font:inherit;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:14px}
+.q{font-size:17px;font-weight:500;margin:6px 0 10px}
+pre.code{background:var(--code);color:var(--codefg);padding:12px 14px;border-radius:8px;font:14px/1.5 Consolas,"Cascadia Mono",monospace;overflow:auto;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;white-space:pre-wrap}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:14px}
+.exp{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--warn-soft);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+.tag.p{background:var(--warn-soft);color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;margin-top:10px}
+.grid button{height:34px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:13px;cursor:pointer}
+.grid button.ans{background:var(--accent-soft);border-color:var(--accent)}
+.grid button.cur{outline:2px solid var(--accent)}
+.grid button.flag{box-shadow:inset 0 -3px 0 var(--warn)}
+.grid button.ok{background:var(--good-soft);border-color:var(--good)}
+.grid button.no{background:var(--bad-soft);border-color:var(--bad)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}
+.timer.low{color:var(--bad)}
+.big{font-size:44px;font-weight:800;line-height:1}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.sheet ul{margin:4px 0 8px;padding-left:20px} .sheet li{margin:2px 0}
+.sheet code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:14px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>CT101 Final · Ch 3–6</h1>
+  <nav id="nav">
+    <button data-v="home" class="on">Home</button>
+    <button data-v="mock">Mock exam</button>
+    <button data-v="practice">Practice</button>
+    <button data-v="mistakes">Mistakes</button>
+    <button data-v="sheet">Cheat sheet</button>
+  </nav>
+  <span style="flex:1"></span>
+  <span id="clock" class="timer"></span>
+</div></header>
+<main id="app"></main>
+
+<script src="bank.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const CH = {3:'Ch 3 · PowerPoint',4:'Ch 4 · Algorithms & Python',5:'Ch 5 · AI concepts & ethics',6:'Ch 6 · Generative AI & agents'};
+BANK.forEach((q,i)=>q.id=i);
+const store = {
+  get:(k,d)=>{try{return JSON.parse(localStorage.getItem('ct101.'+k))??d}catch{return d}},
+  set:(k,v)=>localStorage.setItem('ct101.'+k,JSON.stringify(v))
+};
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick = (pool,n) => shuffle(pool).slice(0,n);
+// Prepare a question instance with shuffled options.
+const inst = q => { const order = q.keep ? q.o.map((_,i)=>i) : shuffle(q.o.map((_,i)=>i)); return {q, order, pick:null, flag:false}; };
+function markMistake(q, wrong){
+  const m = new Set(store.get('mistakes',[]));
+  wrong ? m.add(q.id) : m.delete(q.id); store.set('mistakes',[...m]);
+}
+let timerId=null;
+function stopClock(){clearInterval(timerId);timerId=null;$('#clock').textContent=''}
+
+// ---------- rendering of one question ----------
+function qHTML(it, idx, total, reveal){
+  const q = it.q, mono = !!q.code;
+  const opts = it.order.map((oi,k)=>{
+    let cls='opt'+(mono?' mono':'');
+    if(reveal){ if(oi===q.a) cls+=' right'; else if(it.pick===oi) cls+=' wrong'; }
+    else if(it.pick===oi) cls+=' sel';
+    return `<button class="${cls}" data-oi="${oi}" ${reveal?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(q.o[oi])}</span></button>`;
+  }).join('');
+  return `<div class="small muted">Question ${idx+1} of ${total}</div>
+  <div style="margin:6px 0"><span class="tag ${q.t==='P'?'p':''}">${q.t==='P'?'Practical':'Theory'}</span><span class="tag">${CH[q.c]}</span></div>
+  <div class="q">${esc(q.q)}</div>
+  ${q.code?`<pre class="code">${esc(q.code)}</pre>`:''}
+  <div class="opts">${opts}</div>
+  ${reveal?`<div class="exp"><b>${it.pick===q.a?'✔ Correct.':it.pick==null?'Not answered.':'✘ Wrong.'}</b> ${esc(q.e)}</div>`:''}`;
+}
+
+// ---------- HOME ----------
+function home(){
+  stopClock();
+  const hist = store.get('history',[]);
+  const mist = store.get('mistakes',[]).length;
+  const n = c => BANK.filter(q=>q.c==c).length;
+  app.innerHTML = `
+  <div class="card"><h2>Final exam: 50 questions = 50 marks</h2>
+  <p class="muted" style="margin:0">25 theory (multiple choice, true/false) + 25 practical. It covers Chapters 3, 4, 5 and 6. Your target is <b>50/50</b>.</p></div>
+  <div class="card"><h3 style="margin-top:0">Plan until 22 December</h3>
+  <table><tr><th>Day</th><th>Do this</th></tr>
+  <tr><td>Dec 17</td><td>Cheat sheet Ch 3 + 4 → Practice Ch 3 and Ch 4 (all questions once)</td></tr>
+  <tr><td>Dec 18</td><td>Cheat sheet Ch 5 + 6 → Practice Ch 5 and Ch 6 → Mock exam #1</td></tr>
+  <tr><td>Dec 19</td><td>Clear the Mistakes list → Mock exam #2</td></tr>
+  <tr><td>Dec 20</td><td>Mock #3 + #4. Run the Python questions in IDLE if any surprise you</td></tr>
+  <tr><td>Dec 21</td><td>Mock #5, clear Mistakes, reread the cheat sheet. Sleep early</td></tr>
+  <tr><td>Dec 22</td><td>Exam. Bring your university ID, wear national dress, arrive 15 minutes early</td></tr></table>
+  <p class="small muted">Goal: score 48 or more on every mock in a row before exam day.</p></div>
+  <div class="card"><h3 style="margin-top:0">Question bank: ${BANK.length} questions</h3>
+  <div class="small">${[3,4,5,6].map(c=>`${CH[c]}: <b>${n(c)}</b>`).join(' · ')}</div>
+  <div class="small muted" style="margin-top:4px">Mistakes waiting: <b>${mist}</b></div>
+  <div class="row" style="margin-top:12px"><button class="btn primary" onclick="go('mock')">Start a mock exam</button><button class="btn" onclick="go('practice')">Practice by chapter</button></div></div>
+  ${hist.length?`<div class="card"><h3 style="margin-top:0">Your mock scores</h3><table><tr><th>Date</th><th>Score</th><th>Theory</th><th>Practical</th><th>Time</th></tr>
+  ${hist.slice().reverse().map(h=>`<tr><td>${h.d}</td><td><b>${h.s}/50</b></td><td>${h.t}/25</td><td>${h.p}/25</td><td>${h.m} min</td></tr>`).join('')}</table></div>`:''}`;
+}
+
+// ---------- MOCK ----------
+// Blueprint: theory spreads across all four chapters; practical comes from Ch 3 (PowerPoint) and Ch 4 (Python/flowcharts).
+const BLUE = {T:{3:5,4:6,5:7,6:7}, P:{3:11,4:14}};
+let exam=null;
+function mockSetup(){
+  stopClock();
+  app.innerHTML = `<div class="card"><h2>Mock final exam</h2>
+  <p>50 new random questions each time, built like the real paper:</p>
+  <ul><li><b>25 theory</b>: Ch3 ×5, Ch4 ×6, Ch5 ×7, Ch6 ×7</li><li><b>25 practical</b>: PowerPoint tasks ×11, Python code and flowcharts ×14</li></ul>
+  <p class="small muted">No feedback until you submit, like the real exam. Flag questions to come back to them.</p>
+  <div class="row"><label>Time limit: <select id="mins" class="btn" style="padding:6px"><option>45</option><option selected>60</option><option>90</option><option value="0">No limit</option></select> minutes</label>
+  <button class="btn primary" id="startBtn">Start</button></div></div>`;
+  $('#startBtn').onclick = ()=>startMock(+$('#mins').value);
+}
+function startMock(mins){
+  let items=[];
+  for(const t of ['T','P']) for(const [c,n] of Object.entries(BLUE[t]))
+    items.push(...pick(BANK.filter(q=>q.t===t&&q.c==c),n));
+  const theory = shuffle(items.filter(q=>q.t==='T')), prac = shuffle(items.filter(q=>q.t==='P'));
+  exam = {items:[...theory,...prac].map(inst), cur:0, start:Date.now(), end: mins? Date.now()+mins*60000 : 0, done:false};
+  if(mins){ timerId=setInterval(tick,1000); tick(); }
+  renderMock();
+}
+function tick(){
+  const left = Math.max(0, exam.end-Date.now()), m=Math.floor(left/60000), s=Math.floor(left/1000)%60;
+  const el=$('#clock'); el.textContent=`${m}:${String(s).padStart(2,'0')}`; el.classList.toggle('low',left<5*60000);
+  if(left<=0) submitMock();
+}
+function renderMock(){
+  const it = exam.items[exam.cur], N=exam.items.length, answered=exam.items.filter(x=>x.pick!=null).length;
+  app.innerHTML = `<div class="card">${qHTML(it,exam.cur,N,exam.done)}
+   <div class="row" style="margin-top:14px">
+    <button class="btn" id="prev" ${exam.cur?'':'disabled'}>← Prev</button>
+    <button class="btn" id="next" ${exam.cur<N-1?'':'disabled'}>Next →</button>
+    ${exam.done?'':`<button class="btn" id="flag">${it.flag?'Unflag':'⚑ Flag'}</button>`}
+    <span style="flex:1"></span>
+    ${exam.done?`<button class="btn primary" onclick="go('mock')">New mock</button>`:`<button class="btn primary" id="submit">Submit (${answered}/${N})</button>`}
+   </div></div>
+   <div class="card"><div class="small muted">${exam.done?'Green = correct, red = wrong':'Questions 1–25 theory, 26–50 practical. Orange underline = flagged'}</div>
+   <div class="grid">${exam.items.map((x,i)=>`<button data-i="${i}" class="${i===exam.cur?'cur ':''}${exam.done?(x.pick===x.q.a?'ok':'no'):((x.pick!=null?'ans ':'')+(x.flag?'flag':''))}">${i+1}</button>`).join('')}</div></div>
+   ${exam.done?resultHTML():''}`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.oi; if(exam.cur<N-1&&!it.flag){exam.cur++;} renderMock();});
+  app.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{exam.cur=+b.dataset.i;renderMock()});
+  $('#prev').onclick=()=>{exam.cur--;renderMock()}; $('#next').onclick=()=>{exam.cur++;renderMock()};
+  if(!exam.done){ $('#flag').onclick=()=>{it.flag=!it.flag;renderMock()};
+    $('#submit').onclick=()=>{const left=N-answered, fl=exam.items.filter(x=>x.flag).length;
+      if((left||fl)&&!confirm(`${left} unanswered, ${fl} flagged. Submit anyway?`))return; submitMock();}; }
+  window.scrollTo({top:0});
+}
+function submitMock(){
+  if(exam.done) return; exam.done=true; stopClock();
+  let s=0,t=0,p=0; exam.items.forEach(x=>{const ok=x.pick===x.q.a; markMistake(x.q,!ok); if(ok){s++; x.q.t==='T'?t++:p++;}});
+  exam.score={s,t,p};
+  const h=store.get('history',[]); h.push({d:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),s,t,p,m:Math.round((Date.now()-exam.start)/60000)}); store.set('history',h);
+  exam.cur=exam.items.findIndex(x=>x.pick!==x.q.a); if(exam.cur<0) exam.cur=0;
+  renderMock();
+}
+function resultHTML(){
+  const {s,t,p}=exam.score, by={};
+  exam.items.forEach(x=>{const k=x.q.c;by[k]=by[k]||[0,0];by[k][1]++; if(x.pick===x.q.a)by[k][0]++;});
+  return `<div class="card"><div class="row" style="gap:20px"><div class="big">${s}<span class="muted" style="font-size:22px">/50</span></div>
+  <div>Theory <b>${t}/25</b> · Practical <b>${p}/25</b><br><span class="small muted">${s===50?'Perfect. Do it again tomorrow with new questions.':s>=47?'Very close. Review the red questions and clear your Mistakes list.':'Review every red question, then practise the weakest chapter.'}</span></div></div>
+  <table style="margin-top:12px">${Object.entries(by).map(([c,[a,n]])=>`<tr><td>${CH[c]}</td><td><b>${a}/${n}</b></td><td style="width:40%"><div class="progress"><div style="width:${a/n*100}%"></div></div></td></tr>`).join('')}</table>
+  <p class="small muted">The view jumped to your first wrong answer. Click red numbers in the grid to review the others. Wrong answers were added to <b>Mistakes</b>.</p></div>`;
+}
+
+// ---------- PRACTICE / MISTAKES ----------
+let pr=null;
+function practiceSetup(){
+  stopClock();
+  const sel = store.get('prSel',{c:[3,4,5,6],t:['T','P']});
+  app.innerHTML = `<div class="card"><h2>Practice</h2><p class="muted" style="margin-top:0">You see the answer and the explanation right after each question.</p>
+  <h3>Chapters</h3><div class="row chips">${[3,4,5,6].map(c=>`<label><input type="checkbox" name="c" value="${c}" ${sel.c.includes(c)?'checked':''}>${CH[c]}</label>`).join('')}</div>
+  <h3>Type</h3><div class="row chips"><label><input type="checkbox" name="t" value="T" ${sel.t.includes('T')?'checked':''}>Theory</label><label><input type="checkbox" name="t" value="P" ${sel.t.includes('P')?'checked':''}>Practical</label></div>
+  <h3>How many</h3><div class="row chips"><label><input type="radio" name="n" value="20" checked>20</label><label><input type="radio" name="n" value="40">40</label><label><input type="radio" name="n" value="9999">All matching</label></div>
+  <div style="margin-top:16px"><button class="btn primary" id="go">Start</button> <span id="cnt" class="small muted"></span></div></div>`;
+  const read=()=>({c:[...app.querySelectorAll('[name=c]:checked')].map(x=>+x.value),t:[...app.querySelectorAll('[name=t]:checked')].map(x=>x.value)});
+  const upd=()=>{const s=read();$('#cnt').textContent=BANK.filter(q=>s.c.includes(q.c)&&s.t.includes(q.t)).length+' questions match';};
+  app.querySelectorAll('input').forEach(i=>i.onchange=upd); upd();
+  $('#go').onclick=()=>{const s=read();store.set('prSel',s);const pool=BANK.filter(q=>s.c.includes(q.c)&&s.t.includes(q.t));
+    if(!pool.length)return alert('Select at least one chapter and one type.');
+    startPractice(pick(pool,+app.querySelector('[name=n]:checked').value),'Practice');};
+}
+function mistakes(){
+  stopClock();
+  const ids=store.get('mistakes',[]);
+  if(!ids.length){app.innerHTML=`<div class="card"><h2>Mistakes</h2><p>No mistakes saved. Questions you get wrong in a mock or in practice show up here until you answer them correctly.</p><button class="btn primary" onclick="go('mock')">Take a mock exam</button></div>`;return;}
+  startPractice(shuffle(ids.map(i=>BANK[i]).filter(Boolean)),'Mistakes');
+}
+function startPractice(qs,label){ pr={items:qs.map(inst),cur:0,right:0,label}; renderPractice(); }
+function renderPractice(){
+  const N=pr.items.length;
+  if(pr.cur>=N){app.innerHTML=`<div class="card"><h2>${pr.label}: finished</h2><div class="big">${pr.right}<span class="muted" style="font-size:22px">/${N}</span></div>
+    <div class="row" style="margin-top:14px"><button class="btn primary" onclick="go('${pr.label==='Mistakes'?'mistakes':'practice'}')">Again</button><button class="btn" onclick="go('home')">Home</button></div></div>`;return;}
+  const it=pr.items[pr.cur], shown=it.pick!=null;
+  app.innerHTML=`<div class="card"><div class="small muted">${pr.label} · ${pr.right} correct so far</div><div class="progress"><div style="width:${pr.cur/N*100}%"></div></div>
+   ${qHTML(it,pr.cur,N,shown)}
+   ${shown?`<div class="row" style="margin-top:14px"><span style="flex:1"></span><button class="btn primary" id="nx">Next →</button></div>`:''}</div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.oi;const ok=it.pick===it.q.a;if(ok)pr.right++;markMistake(it.q,!ok);renderPractice();});
+  if(shown){$('#nx').onclick=()=>{pr.cur++;renderPractice()};$('#nx').focus();}
+}
+document.addEventListener('keydown',e=>{
+  const k=e.key.toUpperCase(); if(!'ABCD'.includes(k)||e.ctrlKey||e.altKey||e.target.tagName==='SELECT')return;
+  const b=app.querySelectorAll('.opt:not([disabled])')['ABCD'.indexOf(k)]; if(b)b.click();
+});
+
+// ---------- CHEAT SHEET ----------
+function sheet(){
+  stopClock();
+  app.innerHTML=`<div class="card sheet"><h2>Ch 3 · PowerPoint</h2>
+  <h3>Shortcuts</h3><ul>
+  <li><code>Ctrl+M</code> new slide · <code>Ctrl+D</code> duplicate · <code>Ctrl+N</code> new presentation · <code>Ctrl+O</code> open · <code>Ctrl+S</code> save · <code>F12</code> Save As · <code>Ctrl+W</code> close · <code>Ctrl+P</code> print</li>
+  <li><code>F5</code> show from beginning · <code>Shift+F5</code> from current slide · <code>Alt+F5</code> Presenter View · <code>Esc</code> end</li>
+  <li>During the show: <code>B</code> black screen · <code>W</code> white screen · <code>7</code>+<code>Enter</code> go to slide 7 · <code>Ctrl+L</code> laser · <code>Ctrl+P</code> pen · <code>Ctrl+I</code> highlighter · <code>E</code> erase ink</li>
+  <li>Thumbnails: <b>Ctrl</b>+click = separate slides, <b>Shift</b>+click = a range</li></ul>
+  <h3>Where is it?</h3><ul>
+  <li><b>Home</b>: Slides group (New Slide, Layout, Reset, Section) · Font group (Character Spacing) · Paragraph group (<b>Convert to SmartArt</b>) · Arrange/Align</li>
+  <li><b>Insert</b>: Images (Pictures, <b>Stock Images</b>) · Illustrations (Shapes, Icons, SmartArt, Chart) · Links (<b>Zoom</b>: Summary / Section / Slide) · Media (Video, Audio)</li>
+  <li><b>Design</b>: Themes · Variants · Customize (Slide Size, <b>Format Background</b>, which holds Transparency, Hide background graphics and Apply to All)</li>
+  <li><b>Transitions</b>: Effect Options (direction) · Timing group: Sound, Duration, <b>Apply To All</b>, Advance on click / After</li>
+  <li><b>Animations</b>: gallery (choosing one <i>replaces</i> the current animation) · Advanced Animation: <b>Add Animation</b>, Animation Pane, Trigger, Animation Painter · Timing: Start (On Click / With Previous / After Previous), Duration, Delay, Reorder (Move Earlier/Later)</li>
+  <li>Entrance = <b style="color:var(--good)">green</b>, Emphasis = <b style="color:var(--warn)">yellow</b>, Exit = <b style="color:var(--bad)">red</b>, plus Motion Paths</li>
+  <li><b>Slide Show</b>: From Beginning, From Current, Custom Slide Show · Set Up Slide Show (speaker / individual-window / <b>kiosk</b> loops), Hide Slide, Rehearse Timings, Record</li>
+  <li><b>View</b>: Normal, Outline, Slide Sorter, Notes Page, Reading View · Master Views: Slide Master, Handout Master, Notes Master</li>
+  <li>Video selected → <b>Playback</b> tab → Trim Video. Audio → Play in Background.</li>
+  <li>A hidden slide stays in the file, faded with its number crossed out, and is skipped in the show. The 3-slides-per-page handout includes note lines.</li></ul></div>
+
+  <div class="card sheet"><h2>Ch 4 · Algorithms & Python</h2><ul>
+  <li>Algorithm rules: <b>finite</b>, <b>definite/unambiguous</b>, input, output, effective. They don't depend on any language.</li>
+  <li>Flowchart symbols: <b>oval</b> start/end · <b>parallelogram</b> input/output · <b>rectangle</b> process · <b>diamond</b> decision (2 exits) · arrows show flow · circle = connector. A loop is a decision with an arrow going back.</li>
+  <li>Languages: machine (binary) → assembly (mnemonics) → high-level (Python). <b>Assembler</b>: assembly→machine. <b>Compiler</b>: whole program at once. <b>Interpreter</b>: line by line (Python).</li>
+  <li>Python by Guido van Rossum (1991). IDLE = Integrated Development and Learning Environment. Shell prompt <code>&gt;&gt;&gt;</code>. Code window: File › New File, <b>F5</b> = Run Module, saved as <code>.py</code>. Comment: <code>#</code></li>
+  <li>Variable names: start with a letter or _, no spaces, hyphens or keywords, case-sensitive. <code>input()</code> always returns a <b>str</b>.</li>
+  <li>Errors: <b>Syntax</b> (missing colon, wrong grammar) · <b>Runtime</b> (ZeroDivisionError, NameError, TypeError <code>"a"+5</code>, IndexError) · <b>Logical</b> (wrong result, no message)</li>
+  <li>Precedence: <code>()</code> → <code>**</code> (right to left, so <code>2**3**2 = 512</code>) → <code>* / // %</code> → <code>+ -</code></li>
+  <li><code>/</code> always gives a float (<code>8/2 = 4.0</code>) · <code>//</code> rounds down (<code>-7//2 = -4</code>) · <code>%</code> remainder · <code>"Hi"*3 = HiHiHi</code> · <code>"5"+"3" = 53</code></li>
+  <li>Comparison <code>== != &gt; &lt; &gt;= &lt;=</code> · Logical <code>and or not</code> · Membership <code>in, not in</code> · Identity <code>is, is not</code> · Assignment <code>= += -= *= /= //=</code> · <code>eval("3*4") = 12</code></li>
+  <li>Lists: index starts at 0, <code>[-1]</code> is the last item, <code>append()</code> adds one, an index that is too big gives IndexError</li>
+  <li>if / elif / else: only the <b>first</b> true branch runs. Blocks use indentation and a colon.</li>
+  <li><code>range(stop)</code> 0…stop-1 · <code>range(a,b,step)</code> stops <b>before</b> b · a while loop runs while the condition is True (and loops forever if nothing changes)</li>
+  <li><code>def</code> defines a function, <code>return</code> sends back a value. A function runs only when it is called. Built-ins: len, max, min, sum, abs, round, type, int, float, str</li></ul></div>
+
+  <div class="card sheet"><h2>Ch 5 · AI concepts, mechanics, ethics</h2><ul>
+  <li>History: Turing Test (1950) · <b>McCarthy</b> coins "AI" at <b>Dartmouth 1956</b> · ELIZA chatbot 1966 · <b>AI Winter 1970s</b> (funding cut, unmet promises) · Deep Blue beats Kasparov 1997 · Watson wins Jeopardy! 2011 · AlphaGo 2016 · ChatGPT 2022</li>
+  <li>Characteristics: Learning, Reasoning, Problem-solving, Adaptability, Perception, Decision-making</li>
+  <li>Types: <b>Narrow/Weak</b> (one task, the only type that exists today) · <b>General/Strong</b> (human-level, theoretical) · <b>Super</b> (beyond humans, hypothetical)</li>
+  <li>Fields: ML (learns from data) ⊃ Deep Learning (many-layer neural networks) · NLP (language) · Computer Vision (images) · Generative AI (creates content)</li>
+  <li>Industries: Healthcare (diagnosis), Finance (fraud detection), Social media (recommendations, moderation), Education (personalized learning)</li>
+  <li>Problem types: <b>Classification</b> = a category (spam?) · <b>Regression</b> = a number (price) · <b>Clustering</b> = groups without labels · <b>Optimization</b> = the best choice (route)</li>
+  <li>Data: structured (tables) · unstructured (images, audio, text) · semi-structured (JSON/XML)</li>
+  <li>Preparation: <b>Collection → Cleaning → Labeling → Splitting</b> (training is the bigger part, e.g. 80/20)</li>
+  <li><b>Overfitting</b> = great on training data, bad on new data (memorized) · <b>Underfitting</b> = bad on both (too simple) · Accuracy = correct ÷ total · error analysis · continuous learning · humans stay involved</li>
+  <li>Ethics: bias, privacy, transparency/explainability, accountability, safety, jobs</li>
+  <li>Saudi Arabia: <b>SDAIA</b> = Saudi Data & AI Authority (2019) · Vision 2030: diversify away from oil, smart government (Absher, Tawakkalna), mega projects (NEOM, The Line) · careers: ML engineer, data scientist, AI researcher, NLP / CV engineer</li></ul></div>
+
+  <div class="card sheet"><h2>Ch 6 · Generative AI, prompts, agents</h2><ul>
+  <li>Generative AI creates <b>new</b> content (text, image, audio, video, code) from patterns learned in data. LLMs predict the next token.</li>
+  <li>Prompt = the instruction you give. Types: <b>zero-shot</b> (no examples), <b>one-/few-shot</b> (examples), <b>role</b> ("You are a…"), <b>chain-of-thought</b> ("step by step"). Good prompts are clear and specific, with context, format and constraints, and you refine them.</li>
+  <li>Risks: <b>hallucination</b> (confident and false), bias, over-reliance (losing independent thinking), privacy, intellectual property, ethics</li>
+  <li>Agent = perceives, decides and acts autonomously toward goals. <b>Physical</b> (robots, self-driving cars, drones) vs <b>digital</b> (chatbots, assistants)</li>
+  <li>Components: <b>Perception · Memory · Reasoning · Action · Learning</b></li>
+  <li>Environments: fully observable (chess) vs partially observable (poker, driving) · deterministic vs non-deterministic (traffic) · static (crossword) vs dynamic (traffic)</li>
+  <li>Agent types: <b>Simple reflex</b> (if-then on the current percept, e.g. a thermostat) · <b>Model-based reflex</b> (internal model, e.g. a robot vacuum) · <b>Goal-based</b> (plans to reach a goal, e.g. GPS) · <b>Utility-based</b> (picks the <i>best</i> outcome) · <b>Learning</b> (improves with experience)</li>
+  <li>Limits: data quality, ethics and safety, reliability, <b>distributional shift</b> (real data ≠ training data), need for <b>human oversight</b></li></ul></div>`;
+}
+
+// ---------- routing ----------
+const views={home,mock:mockSetup,practice:practiceSetup,mistakes,sheet};
+function go(v){
+  if(exam&&!exam.done&&timerId&&v!=='mock'&&!confirm('Leave the running mock exam? Your answers will be lost.'))return;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  views[v](); window.scrollTo({top:0});
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+home();
+</script>
+</body>
+</html>
