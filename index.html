@@ -93,6 +93,7 @@ const $ = s => document.querySelector(s);
 const app = $('#app');
 const CH = {3:'Ch 3 · PowerPoint',4:'Ch 4 · Algorithms & Python',5:'Ch 5 · AI concepts & ethics',6:'Ch 6 · Generative AI & agents'};
 BANK.forEach((q,i)=>q.id=i);
+const POOL=BANK.filter(q=>!q.off);
 const store = {
   get:(k,d)=>{try{return JSON.parse(localStorage.getItem('ct101.'+k))??d}catch{return d}},
   set:(k,v)=>localStorage.setItem('ct101.'+k,JSON.stringify(v))
@@ -131,18 +132,18 @@ function home(){
   stopClock();
   const hist = store.get('history',[]);
   const mist = store.get('mistakes',[]).length;
-  const n = c => BANK.filter(q=>q.c==c).length;
+  const n = c => POOL.filter(q=>q.c==c).length;
   app.innerHTML = `
   <div class="card"><h2>Final exam: 50 questions = 50 marks</h2>
-  <p class="muted" style="margin:0">25 theory (multiple choice, true/false) + 25 practical. It covers Chapters 3, 4, 5 and 6. Your target is <b>50/50</b>.</p></div>
+  <p class="muted" style="margin:0">25 theory (multiple choice, true/false) + 25 practical. It covers Chapters 3, 4, 5 and 6. Your target is <b>45 or more</b>.</p></div>
   <div class="card"><h3 style="margin-top:0">Final plan</h3>
   <table><tr><th>Day</th><th>Do this</th></tr>
   <tr><td>Dec 21 · morning</td><td>Read Ch 5 → Practice Ch 5 (all matching)</td></tr>
   <tr><td>Dec 21 · afternoon</td><td>Read Ch 6 → Practice Ch 6 (all matching)</td></tr>
   <tr><td>Dec 21 · evening</td><td>Cheat sheet Ch 3 + 4 → Mock #1 → clear Mistakes → Mock #2. Sleep early</td></tr>
   <tr><td>Dec 22</td><td>Mistakes tab + cheat sheet only, nothing new. Exam: bring your university ID, wear national dress, arrive 15 minutes early</td></tr></table>
-  <p class="small muted">Goal: 48 or more on your last mock before the exam.</p></div>
-  <div class="card"><h3 style="margin-top:0">Question bank: ${BANK.length} questions</h3>
+  <p class="small muted">Goal: 45 or more on your last mock before the exam.</p></div>
+  <div class="card"><h3 style="margin-top:0">Question bank: ${POOL.length} questions</h3>
   <div class="small">${[3,4,5,6].map(c=>`${CH[c]}: <b>${n(c)}</b>`).join(' · ')}</div>
   <div class="small muted" style="margin-top:4px">Mistakes waiting: <b>${mist}</b></div>
   <div class="row" style="margin-top:12px"><button class="btn primary" onclick="go('mock')">Start a mock exam</button><button class="btn" onclick="go('practice')">Practice by chapter</button></div></div>
@@ -167,7 +168,7 @@ function mockSetup(){
 function startMock(mins){
   let items=[];
   for(const t of ['T','P']) for(const [c,n] of Object.entries(BLUE[t]))
-    items.push(...pick(BANK.filter(q=>q.t===t&&q.c==c),n));
+    items.push(...pick(POOL.filter(q=>q.t===t&&q.c==c),n));
   const theory = shuffle(items.filter(q=>q.t==='T')), prac = shuffle(items.filter(q=>q.t==='P'));
   exam = {items:[...theory,...prac].map(inst), cur:0, start:Date.now(), end: mins? Date.now()+mins*60000 : 0, done:false};
   if(mins){ timerId=setInterval(tick,1000); tick(); }
@@ -228,9 +229,9 @@ function practiceSetup(){
   <h3>How many</h3><div class="row chips"><label><input type="radio" name="n" value="20" checked>20</label><label><input type="radio" name="n" value="40">40</label><label><input type="radio" name="n" value="9999">All matching</label></div>
   <div style="margin-top:16px"><button class="btn primary" id="go">Start</button> <span id="cnt" class="small muted"></span></div></div>`;
   const read=()=>({c:[...app.querySelectorAll('[name=c]:checked')].map(x=>+x.value),t:[...app.querySelectorAll('[name=t]:checked')].map(x=>x.value)});
-  const upd=()=>{const s=read();$('#cnt').textContent=BANK.filter(q=>s.c.includes(q.c)&&s.t.includes(q.t)).length+' questions match';};
+  const upd=()=>{const s=read();$('#cnt').textContent=POOL.filter(q=>s.c.includes(q.c)&&s.t.includes(q.t)).length+' questions match';};
   app.querySelectorAll('input').forEach(i=>i.onchange=upd); upd();
-  $('#go').onclick=()=>{const s=read();store.set('prSel',s);const pool=BANK.filter(q=>s.c.includes(q.c)&&s.t.includes(q.t));
+  $('#go').onclick=()=>{const s=read();store.set('prSel',s);const pool=POOL.filter(q=>s.c.includes(q.c)&&s.t.includes(q.t));
     if(!pool.length)return alert('Select at least one chapter and one type.');
     startPractice(pick(pool,+app.querySelector('[name=n]:checked').value),'Practice');};
 }
@@ -238,7 +239,7 @@ function mistakes(){
   stopClock();
   const ids=store.get('mistakes',[]);
   if(!ids.length){app.innerHTML=`<div class="card"><h2>Mistakes</h2><p>No mistakes saved. Questions you get wrong in a mock or in practice show up here until you answer them correctly.</p><button class="btn primary" onclick="go('mock')">Take a mock exam</button></div>`;return;}
-  startPractice(shuffle(ids.map(i=>BANK[i]).filter(Boolean)),'Mistakes');
+  startPractice(shuffle(ids.map(i=>BANK[i]).filter(q=>q&&!q.off)),'Mistakes');
 }
 function startPractice(qs,label){ pr={items:qs.map(inst),cur:0,right:0,label}; renderPractice(); }
 function renderPractice(){
@@ -261,37 +262,115 @@ document.addEventListener('keydown',e=>{
 function sheet(){
   stopClock();
   app.innerHTML=`<div class="card sheet"><h2>Ch 3 · PowerPoint</h2>
-  <h3>Shortcuts</h3><ul>
-  <li><code>Ctrl+M</code> new slide · <code>Ctrl+D</code> duplicate · <code>Ctrl+N</code> new presentation · <code>Ctrl+O</code> open · <code>Ctrl+S</code> save · <code>F12</code> Save As · <code>Ctrl+W</code> close · <code>Ctrl+P</code> print</li>
-  <li><code>F5</code> show from beginning · <code>Shift+F5</code> from current slide · <code>Alt+F5</code> Presenter View · <code>Esc</code> end</li>
-  <li>During the show: <code>B</code> black screen · <code>W</code> white screen · <code>7</code>+<code>Enter</code> go to slide 7 · <code>Ctrl+L</code> laser · <code>Ctrl+P</code> pen · <code>Ctrl+I</code> highlighter · <code>E</code> erase ink</li>
-  <li>Thumbnails: <b>Ctrl</b>+click = separate slides, <b>Shift</b>+click = a range</li></ul>
-  <h3>Where is it?</h3><ul>
-  <li><b>Home</b>: Slides group (New Slide, Layout, Reset, Section) · Font group (Character Spacing) · Paragraph group (<b>Convert to SmartArt</b>) · Arrange/Align</li>
-  <li><b>Insert</b>: Images (Pictures, <b>Stock Images</b>) · Illustrations (Shapes, Icons, SmartArt, Chart) · Links (<b>Zoom</b>: Summary / Section / Slide) · Media (Video, Audio)</li>
-  <li><b>Design</b>: Themes · Variants · Customize (Slide Size, <b>Format Background</b>, which holds Transparency, Hide background graphics and Apply to All)</li>
-  <li><b>Transitions</b>: Effect Options (direction) · Timing group: Sound, Duration, <b>Apply To All</b>, Advance on click / After</li>
-  <li><b>Animations</b>: gallery (choosing one <i>replaces</i> the current animation) · Advanced Animation: <b>Add Animation</b>, Animation Pane, Trigger, Animation Painter · Timing: Start (On Click / With Previous / After Previous), Duration, Delay, Reorder (Move Earlier/Later)</li>
-  <li>Entrance = <b style="color:var(--good)">green</b>, Emphasis = <b style="color:var(--warn)">yellow</b>, Exit = <b style="color:var(--bad)">red</b>, plus Motion Paths</li>
-  <li><b>Slide Show</b>: From Beginning, From Current, Custom Slide Show · Set Up Slide Show (speaker / individual-window / <b>kiosk</b> loops), Hide Slide, Rehearse Timings, Record</li>
-  <li><b>View</b>: Normal, Outline, Slide Sorter, Notes Page, Reading View · Master Views: Slide Master, Handout Master, Notes Master</li>
-  <li>Video selected → <b>Playback</b> tab → Trim Video. Audio → Play in Background.</li>
-  <li>A hidden slide stays in the file, faded with its number crossed out, and is skipped in the show. The 3-slides-per-page handout includes note lines.</li></ul></div>
+  <h3>Basics (Session 1)</h3><ul>
+  <li>Presentation graphics software combines <b>text, pictures and other graphical objects</b> on slides. A <b>slide</b> = a single page of a presentation.</li>
+  <li>Other apps: Apple <b>Keynote</b>, <b>Google Slides</b>, Prezi, LibreOffice Impress. (Access, Word, Excel are NOT presentation apps.)</li>
+  <li>Planning: first decide your <b>purpose</b> and your <b>audience</b>. Keep text short, use bullets and visuals.</li>
+  <li>New from a template: <b>File › New</b>, then pick a template.</li></ul>
+  <table><tr><th>File format</th><th>Extension</th><th>How</th></tr>
+  <tr><td>Presentation (default)</td><td><code>.pptx</code></td><td>Ctrl+S / F12</td></tr>
+  <tr><td>Template</td><td><code>.potx</code></td><td>Save As › PowerPoint Template</td></tr>
+  <tr><td>PDF (layout fixed, no animations)</td><td><code>.pdf</code></td><td>Save As › PDF, or File › Export › Create PDF/XPS</td></tr>
+  <tr><td>Video (MPEG-4)</td><td><code>.mp4</code></td><td>File › Export › Create a Video</td></tr></table>
 
-  <div class="card sheet"><h2>Ch 4 · Algorithms & Python</h2><ul>
-  <li>Algorithm rules: <b>finite</b>, <b>definite/unambiguous</b>, input, output, effective. They don't depend on any language.</li>
-  <li>Flowchart symbols: <b>oval</b> start/end · <b>parallelogram</b> input/output · <b>rectangle</b> process · <b>diamond</b> decision (2 exits) · arrows show flow · circle = connector. A loop is a decision with an arrow going back.</li>
-  <li>Languages: machine (binary) → assembly (mnemonics) → high-level (Python). <b>Assembler</b>: assembly→machine. <b>Compiler</b>: whole program at once. <b>Interpreter</b>: line by line (Python).</li>
-  <li>Python by Guido van Rossum (1991). IDLE = Integrated Development and Learning Environment. Shell prompt <code>&gt;&gt;&gt;</code>. Code window: File › New File, <b>F5</b> = Run Module, saved as <code>.py</code>. Comment: <code>#</code></li>
-  <li>Variable names: start with a letter or _, no spaces, hyphens or keywords, case-sensitive. <code>input()</code> always returns a <b>str</b>.</li>
-  <li>Errors: <b>Syntax</b> (missing colon, wrong grammar) · <b>Runtime</b> (ZeroDivisionError, NameError, TypeError <code>"a"+5</code>, IndexError) · <b>Logical</b> (wrong result, no message)</li>
-  <li>Precedence: <code>()</code> → <code>**</code> (right to left, so <code>2**3**2 = 512</code>) → <code>* / // %</code> → <code>+ -</code></li>
-  <li><code>/</code> always gives a float (<code>8/2 = 4.0</code>) · <code>//</code> rounds down (<code>-7//2 = -4</code>) · <code>%</code> remainder · <code>"Hi"*3 = HiHiHi</code> · <code>"5"+"3" = 53</code></li>
-  <li>Comparison <code>== != &gt; &lt; &gt;= &lt;=</code> · Logical <code>and or not</code> · Membership <code>in, not in</code> · Identity <code>is, is not</code> · Assignment <code>= += -= *= /= //=</code> · <code>eval("3*4") = 12</code></li>
-  <li>Lists: index starts at 0, <code>[-1]</code> is the last item, <code>append()</code> adds one, an index that is too big gives IndexError</li>
-  <li>if / elif / else: only the <b>first</b> true branch runs. Blocks use indentation and a colon.</li>
-  <li><code>range(stop)</code> 0…stop-1 · <code>range(a,b,step)</code> stops <b>before</b> b · a while loop runs while the condition is True (and loops forever if nothing changes)</li>
-  <li><code>def</code> defines a function, <code>return</code> sends back a value. A function runs only when it is called. Built-ins: len, max, min, sum, abs, round, type, int, float, str</li></ul></div>
+  <h3>Shortcuts</h3>
+  <table><tr><th>Editing</th><th></th><th>Slide show</th><th></th></tr>
+  <tr><td><code>Ctrl+N</code></td><td>new presentation</td><td><code>F5</code></td><td>start from the first slide</td></tr>
+  <tr><td><code>Ctrl+O</code></td><td>open</td><td><code>Shift+F5</code></td><td>start from the current slide</td></tr>
+  <tr><td><code>Ctrl+S</code></td><td>save</td><td><code>Alt+F5</code></td><td>start in Presenter View</td></tr>
+  <tr><td><code>F12</code></td><td>Save As</td><td><code>Esc</code></td><td>end the show</td></tr>
+  <tr><td><code>Ctrl+W</code></td><td>close presentation</td><td><code>N</code> / Enter / → </td><td>next slide</td></tr>
+  <tr><td><code>Ctrl+P</code></td><td>print</td><td><code>P</code> / Backspace / ←</td><td>previous slide</td></tr>
+  <tr><td><code>Ctrl+M</code></td><td>new slide</td><td><code>7</code> + <code>Enter</code></td><td>go to slide 7</td></tr>
+  <tr><td><code>Ctrl+D</code></td><td>duplicate slide</td><td><code>B</code> / <code>W</code></td><td>black / white screen</td></tr>
+  <tr><td><code>F7</code></td><td>spelling</td><td><code>Ctrl+P</code> / <code>Ctrl+L</code> / <code>E</code></td><td>pen / laser / erase ink</td></tr>
+  <tr><td>Ctrl+click</td><td>pick separate slides</td><td>Shift+click</td><td>pick a range of slides</td></tr></table>
+  <p class="small muted">Trap: Ctrl+P = Print while editing, but Pen during a slide show.</p>
+
+  <h3>Where is it? (Session 2)</h3><ul>
+  <li><b>Insert</b>: Images (Pictures › This Device / Stock Images) · Illustrations (Shapes, Icons, <b>SmartArt</b>, Chart) · Links (<b>Zoom</b>: Summary / Section / Slide) · Media (<b>Video, Audio</b>)</li>
+  <li><b>Home</b>: Slides group (New Slide, Layout, Reset, Section) · Font · Paragraph (Convert to SmartArt)</li>
+  <li><b>Design</b>: Themes (whole presentation) · <b>Variants</b> (colour/font versions of the theme) · Customize (Slide Size, <b>Format Background</b> → Apply to All)</li>
+  <li>Slide Zoom = jump to any slide during the show. View › Zoom only changes how big you see the slide while editing.</li></ul>
+
+  <h3>Transitions vs Animations (Session 3)</h3>
+  <table><tr><th>Transition</th><th>Animation</th></tr>
+  <tr><td>Between <b>slides</b></td><td>On an <b>object</b> (text, picture, shape)</td></tr>
+  <tr><td>Effect Options = direction · Timing: Sound, <b>Duration</b>, <b>Apply To All</b>, Advance: On Click / After 00:05</td><td>Gallery <i>replaces</i>; <b>Add Animation</b> adds another · Animation Pane · <b>Animation Painter</b> copies</td></tr>
+  <tr><td>Applies to the selected slide only, unless you click Apply To All</td><td>Start: <b>On Click</b> · <b>With Previous</b> (same time) · <b>After Previous</b> (when the last one ends) · Delay = wait before starting</td></tr></table>
+  <p>Entrance = <b style="color:var(--good)">green</b> (appear) · Emphasis = <b style="color:var(--warn)">yellow</b> (Pulse, Spin, Grow/Shrink) · Exit = <b style="color:var(--bad)">red</b> (leave) · Motion Path = move along a line</p>
+
+  <h3>Slide Show & Views (Session 4)</h3><ul>
+  <li><b>Slide Show tab</b>: From Beginning, From Current, <b>Custom Slide Show</b> (only chosen slides) · Set Up Slide Show (presented by a speaker / browsed by an individual / <b>browsed at a kiosk</b> = loops until Esc) · <b>Hide Slide</b> (stays in the file, skipped in the show) · <b>Rehearse Timings</b> (records time per slide) · Record</li>
+  <li><b>Presenter View</b> (only you see it): current slide, <b>next slide</b>, <b>speaker notes</b>, <b>timer</b></li></ul>
+  <table><tr><th>View tab › Presentation Views</th><th>What it shows</th></tr>
+  <tr><td><b>Normal</b></td><td>Default: edit slides, thumbnails on the left</td></tr>
+  <tr><td><b>Outline View</b></td><td>Text of all slides as an outline</td></tr>
+  <tr><td><b>Slide Sorter</b></td><td>All slides as thumbnails, drag to reorder</td></tr>
+  <tr><td><b>Notes Page</b></td><td>Slide on top, speaker notes below</td></tr>
+  <tr><td><b>Reading View</b></td><td>Plays the show inside the PowerPoint window (not full screen)</td></tr>
+  <tr><th>View tab › Master Views</th><th></th></tr>
+  <tr><td><b>Slide Master</b></td><td>Change every slide at once (logo, fonts)</td></tr>
+  <tr><td><b>Handout Master</b></td><td>Printed handouts (slides per page)</td></tr>
+  <tr><td><b>Notes Master</b></td><td>Printed notes pages</td></tr></table></div>
+
+  <div class="card sheet"><h2>Ch 4 · Algorithms & Python</h2>
+  <h3>Algorithms & flowcharts (Session 1)</h3><ul>
+  <li>Algorithm = a <b>finite</b>, step-by-step set of <b>clear (unambiguous)</b> instructions to solve a problem. Has input and output. Not tied to any language.</li></ul>
+  <table><tr><th>Shape</th><th>Meaning</th><th>Example</th></tr>
+  <tr><td><b>Oval</b></td><td>Start / End</td><td>Start</td></tr>
+  <tr><td><b>Parallelogram</b></td><td>Input / Output</td><td>Read N · Print sum</td></tr>
+  <tr><td><b>Rectangle</b></td><td>Process</td><td>sum = a + b</td></tr>
+  <tr><td><b>Diamond</b></td><td>Decision (Yes/No, 2 exits)</td><td>N % 2 == 0 ?</td></tr>
+  <tr><td><b>Arrow</b> · small circle</td><td>Flow direction · connector</td><td>A loop = decision with an arrow going back</td></tr></table>
+
+  <h3>Programming & IDLE (Session 2)</h3><ul>
+  <li>Program = instructions in a programming language. <b>Machine</b> language (0s and 1s) → <b>Assembly</b> (ADD, MOV) → <b>High-level</b> (Python)</li>
+  <li>Translators: <b>Assembler</b> (assembly → machine) · <b>Compiler</b> (whole program at once) · <b>Interpreter</b> (line by line, stops at the first error; Python uses one)</li>
+  <li>Python: Guido van Rossum, 1991 · IDLE = Integrated Development and Learning Environment</li></ul>
+  <table><tr><th>Shell</th><th>Code (editor) window</th></tr>
+  <tr><td>Prompt <code>&gt;&gt;&gt;</code>, runs each line <b>immediately</b></td><td>File › New File (<code>Ctrl+N</code>), write a whole program</td></tr>
+  <tr><td>Not saved</td><td>Saved as <code>.py</code>, run with Run › Run Module (<b>F5</b>)</td></tr></table>
+  <ul><li>Comments: <code>#</code> one line · <code>""" … """</code> several lines. Python ignores them.</li>
+  <li>Variable names: letters, digits, <code>_</code> only · can't start with a digit · no spaces or symbols (<code>@ - $</code>) · not a keyword · case-sensitive (<code>Age ≠ age</code>)</li>
+  <li>Keywords (reserved): <code>if elif else for while def return True False None and or not in is break continue import</code>. <code>print</code>, <code>input</code>, <code>len</code> are functions, not keywords.</li></ul>
+  <table><tr><th>Data type</th><th>Example</th><th>type() shows</th></tr>
+  <tr><td><b>int</b> (whole number)</td><td><code>10</code>, <code>-3</code></td><td><code>&lt;class 'int'&gt;</code></td></tr>
+  <tr><td><b>float</b> (decimal)</td><td><code>3.14</code>, <code>4.0</code></td><td><code>&lt;class 'float'&gt;</code></td></tr>
+  <tr><td><b>str</b> (text, in quotes)</td><td><code>"10"</code>, <code>'Ali'</code></td><td><code>&lt;class 'str'&gt;</code></td></tr>
+  <tr><td><b>bool</b></td><td><code>True</code>, <code>False</code></td><td><code>&lt;class 'bool'&gt;</code></td></tr></table>
+  <p><code>input()</code> always gives <b>str</b> → use <code>int(input())</code>, <code>float(input())</code> or <code>eval(input())</code> for numbers.</p>
+  <table><tr><th>Error type</th><th>When</th><th>Examples</th></tr>
+  <tr><td><b>Syntax error</b></td><td>Before running: breaks Python's rules, nothing runs</td><td>missing <code>:</code> or <code>)</code>, <code>1age = 5</code>, <code>age@ = 5</code></td></tr>
+  <tr><td><b>Runtime error</b></td><td>While running: the program crashes</td><td><code>ZeroDivisionError</code> (÷0) · <code>NameError</code> (unknown variable) · <code>TypeError</code> (<code>"Score: " + 90</code>)</td></tr>
+  <tr><td><b>Logical error</b></td><td>Runs fine but the answer is <b>wrong</b>, no message</td><td><code>a + b / 2</code> instead of <code>(a + b) / 2</code></td></tr></table>
+
+  <h3>Operators (Session 3)</h3>
+  <table><tr><th>Type</th><th>Operators</th><th>Example → result</th></tr>
+  <tr><td><b>Arithmetic</b></td><td><code>+ - * / // % **</code></td><td><code>7/2</code>→3.5 · <code>8/2</code>→4.0 · <code>7//2</code>→3 · <code>7%3</code>→1 · <code>2**3</code>→8</td></tr>
+  <tr><td><b>Assignment</b></td><td><code>= += -= *= /= //= %= **=</code></td><td><code>x=5; x+=3</code>→8 · <code>x*=2</code> means x = x*2</td></tr>
+  <tr><td><b>Comparison</b></td><td><code>== != &gt; &lt; &gt;= &lt;=</code></td><td><code>5==5.0</code>→True · <code>3!=3</code>→False (always True/False)</td></tr>
+  <tr><td><b>Logical</b></td><td><code>and or not</code></td><td>and: both True · or: at least one · not: flips</td></tr>
+  <tr><td><b>Membership</b></td><td><code>in, not in</code></td><td><code>"a" in "cat"</code>→True · <code>4 not in [1,2,3]</code>→True</td></tr>
+  <tr><td><b>Identity</b></td><td><code>is, is not</code></td><td>same object? <code>y = x</code> then <code>x is y</code>→True</td></tr></table>
+  <ul><li>Order: <code>()</code> → <code>**</code> → <code>* / // %</code> (left to right) → <code>+ -</code> → comparisons → <code>not</code> → <code>and</code> → <code>or</code></li>
+  <li><code>=</code> assigns, <code>==</code> compares. Strings: <code>"5"+"3"</code>→"53" · <code>"Hi"*3</code>→"HiHiHi" · <code>"Hi"+5</code>→TypeError</li></ul>
+
+  <h3>if / elif / else (Session 4)</h3><ul>
+  <li>Each line ends with <code>:</code>, the block is <b>indented</b>. Only the <b>first</b> True branch runs. Many elif allowed, only one else.</li>
+  <li>Even/odd: <code>if n % 2 == 0:</code> → even</li></ul>
+
+  <h3>Loops & functions (Session 5)</h3>
+  <table><tr><th>range</th><th>Gives</th></tr>
+  <tr><td><code>range(5)</code></td><td>0 1 2 3 4 (stops <b>before</b> 5)</td></tr>
+  <tr><td><code>range(2, 6)</code></td><td>2 3 4 5</td></tr>
+  <tr><td><code>range(1, 10, 3)</code></td><td>1 4 7</td></tr>
+  <tr><td><code>range(5, 0, -1)</code></td><td>5 4 3 2 1</td></tr></table>
+  <ul><li><b>for</b> = known number of repeats (also goes through each letter of a string or item of a list) · <b>while</b> = repeats while the condition is True; if nothing changes → infinite loop</li>
+  <li><code>break</code> stops the loop · <code>continue</code> skips to the next round</li>
+  <li><b>Built-in (in-built)</b> functions come with Python: <code>print input len type int float str eval max min sum abs round range</code></li>
+  <li><b>User-defined</b>: <code>def name(parameters):</code> + indented body. It runs only when <b>called</b>. <code>return</code> sends a value back; <code>print</code> only shows it.</li>
+  <li><code>len("Python")</code>→6 · <code>max([3,9,2])</code>→9 · <code>round(3.756, 1)</code>→3.8 · <code>abs(-7)</code>→7 · <code>sum([1,2,3])</code>→6</li></ul></div>
 
   <div class="card sheet"><h2>Ch 5 · AI concepts, mechanics, ethics</h2><ul>
   <li>History: Turing Test (1950) · <b>McCarthy</b> coins "AI" at <b>Dartmouth 1956</b> · ELIZA chatbot 1966 · <b>AI Winter 1970s</b> (funding cut, unmet promises) · Deep Blue beats Kasparov 1997 · Watson wins Jeopardy! 2011 · AlphaGo 2016 · ChatGPT 2022</li>
@@ -347,7 +426,7 @@ function runSearch(raw){
   const tests = kws.map(k=>({k,t:kwTest(k)}));
   const englishWords = !isAr(query) ? query.toLowerCase().split(/\s+/).filter(Boolean) : null;
   // Weight by where the match is: question 3, correct answer 2, explanation/code 1, a wrong option only 0.3.
-  const hits = BANK.map(q=>{ const parts=[[q.q,3],[q.o[q.a],2],[q.e+' '+(q.code||''),1],[q.o.filter((_,i)=>i!==q.a).join(' \n '),.3]].map(([s,w])=>[s.toLowerCase(),w]);
+  const hits = POOL.map(q=>{ const parts=[[q.q,3],[q.o[q.a],2],[q.e+' '+(q.code||''),1],[q.o.filter((_,i)=>i!==q.a).join(' \n '),.3]].map(([s,w])=>[s.toLowerCase(),w]);
       let score = 0; for(const x of tests) score += Math.max(0,...parts.filter(([s])=>x.t(s)).map(([,w])=>w));
       if(englishWords && !score && englishWords.length>1 && englishWords.every(w=>hay(q).includes(w))) score=1; // all words, any order
       return {q,score}; })
