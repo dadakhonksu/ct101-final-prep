@@ -98,6 +98,21 @@ M(3,'P','How do you print a presentation?',['File > Print (Ctrl + P)','Insert > 
 TF(3,'T','Copilot in PowerPoint can create a draft presentation from a prompt.',true,'Copilot can draft slides from a prompt or file, summarize a presentation and suggest designs.'),
 TF(3,'T','Copilot output should always be reviewed by the user before presenting.',true,'AI output can contain mistakes. You stay responsible for the content.'),
 
+// Book objectives (Session 1, 2): file formats, features, visual elements
+M(3,'T','According to the book, presentation graphics software is a program used to:',['Combine text, pictures and other graphical objects on slides','Store records in database tables','Calculate numbers in cells','Edit raw audio files'],0,'It combines text, pictures and graphics on slides to tell a story to an audience.'),
+M(3,'T','A slide is:',['A single page of a presentation','The whole presentation file','A saved template','An animation effect'],0,'The book defines a slide as a single page of a presentation.'),
+M(3,'T','Which is NOT a feature of a presentation graphics application?',['Running queries on database records','Adding text, images and charts to slides','Applying transitions and animations','Presenting slides as a slide show'],0,'Database queries belong to apps like Access, not PowerPoint.'),
+M(3,'T','Saving a presentation as a PowerPoint Template uses which extension?',['.potx','.pptx','.pdf','.mp4'],0,'.pptx = normal presentation, .potx = template, .pdf = fixed document, .mp4 = video.'),
+M(3,'T','The default file format of a PowerPoint 2021 presentation is:',['.pptx','.potx','.docx','.xlsx'],0,'.pptx is a normal PowerPoint presentation.'),
+M(3,'T','Why save a presentation as PDF?',['Anyone can view or print it with the layout fixed, without PowerPoint','To keep the animations playing','To make it easier to edit','To turn it into a video'],0,'A PDF keeps the layout fixed. Animations and transitions do not play.'),
+M(3,'P','How do you save a presentation as a PDF?',['File > Save As (or Export) > choose PDF','Insert > PDF','Design > Export PDF','Slide Show > Save as PDF'],0,'In File > Save As, choose PDF in "Save as type", or use File > Export > Create PDF/XPS.'),
+M(3,'P','How do you turn a presentation into a video file?',['File > Export > Create a Video','Insert > Media > Video','Slide Show > Record Slide Show','Transitions > Video'],0,'File > Export > Create a Video saves an MPEG-4 (.mp4) video.'),
+M(3,'T','Which file type is a video saved by PowerPoint?',['MPEG-4 Video (.mp4)','.potx','.pdf','.pptx'],0,'Create a Video exports MPEG-4 (.mp4).'),
+M(3,'P','Which shortcut opens an existing presentation?',['Ctrl + O','Ctrl + N','Ctrl + P','Ctrl + M'],0,'Ctrl+O = Open. Ctrl+N = New. Ctrl+P = Print. Ctrl+M = New Slide.'),
+M(3,'P','Where do you insert a sound file from your computer?',['Insert > Media > Audio > Audio on My PC','Insert > Images > Audio','Design > Audio','Animations > Audio'],0,'Audio and Video are in the Media group of the Insert tab.'),
+M(3,'P','Where do you insert a SmartArt graphic?',['Insert > Illustrations > SmartArt','Design > Themes > SmartArt','View > SmartArt','Transitions > SmartArt'],0,'SmartArt is in the Illustrations group, with Shapes, Icons and Chart.'),
+M(3,'P','Where do you insert a Slide Zoom?',['Insert > Links > Zoom > Slide Zoom','View > Zoom','Design > Zoom','Slide Show > Zoom'],0,'Insert > Links > Zoom. View > Zoom only changes how large you see the slide while editing.'),
+
 // ───────────────────── CHAPTER 4 · Algorithms & Python ─────────────────────
 // Session 1: algorithms and flowcharts
 M(4,'T','An algorithm is:',['A finite, step-by-step set of clear instructions for solving a problem','A programming language','A type of computer hardware','A diagram with no steps'],0,'An algorithm is an ordered, finite list of clear steps to solve a problem.'),
@@ -230,6 +245,42 @@ C(4,'P','What is the output?','print(max([3, 9, 2]), min(5, 1, 8))',['9 1','3 1'
 C(4,'P','What is the output?','print(round(3.756, 1))',['3.8','3.7','4','3.76'],0,'Rounded to 1 decimal place: 3.8.'),
 C(4,'P','What is the output?','print(abs(-7) + sum([1, 2, 3]))',['13','-1','6','7'],0,'abs(-7) = 7 and sum = 6, so 7 + 6 = 13.'),
 C(4,'P','What is the output?','print("Hi" * 3)',['HiHiHi','Hi3','Hi Hi Hi','Error'],0,'A string times a number repeats the string.'),
+
+// Book objectives (Session 2): shell vs code window, comments, keywords, errors
+M(4,'T','What is the difference between the IDLE Shell and the code (editor) window?',['The Shell runs each line immediately; the code window holds a whole program you save and run','The Shell saves programs as .py files; the code window cannot','Both run each line as soon as you type it','The code window shows the >>> prompt'],0,'Shell = interactive, line by line, not saved. Code window = write, save (.py), then Run > Run Module (F5).'),
+TF(4,'T','Code typed in the Python Shell is saved automatically as a .py file.',false,'Shell work is not saved. Use File > New File to write a program you can save.'),
+M(4,'T','Which of these is a Python keyword and CANNOT be used as a variable name?',['while','total','Name','value1'],0,'Keywords like if, else, while, for, def, True, False, None are reserved.'),
+M(4,'T','A program runs without crashing but gives the wrong answer. This is a:',['Logical error','Syntax error','Runtime error','Keyword error'],0,'Logical error: the code is valid, but the logic is wrong.'),
+M(4,'T','Which error is found before the program runs, because the code breaks Python\'s grammar rules?',['Syntax error','Logical error','Runtime error','None of them'],0,'Syntax errors (missing colon, bracket or quote) stop the program from starting.'),
+M(4,'T','Dividing by zero while the program is running causes a:',['Runtime error (ZeroDivisionError)','Syntax error','Logical error','Comment error'],0,'Runtime errors (exceptions) happen while the program runs.'),
+M(4,'T','Which is a good way to PREVENT errors?',['Test the program with different inputs and read error messages carefully','Never use comments','Use keywords as variable names','Remove all indentation'],0,'Testing, clear names, comments and correct indentation prevent mistakes.'),
+C(4,'P','What kind of error does this code have?','print("Hello"',['SyntaxError','NameError','Logical error','No error'],0,'The closing bracket is missing, so Python cannot read the line.'),
+C(4,'P','What kind of error does this code have?','if 5 > 3\n    print("yes")',['SyntaxError','Logical error','Runtime error','No error'],0,'The if line is missing its colon (:).'),
+C(4,'P','The program should print the average of 4 and 6 (5.0). What does it actually print?','a = 4\nb = 6\nprint(a + b / 2)',['7.0','5.0','5','Error'],0,'Logical error: / runs before +, so 4 + 3.0 = 7.0. Correct: (a + b) / 2.'),
+C(4,'P','What is the output?','# print("A")\nprint("B")  # this prints B',['B','A\nB','A','Nothing'],0,'Everything after # is a comment and is ignored.'),
+M(4,'T','Triple quotes """ ... """ in Python can be used for:',['Multi-line comments (docstrings) or multi-line strings','Integer division','Membership testing','Starting a loop'],0,'# is a single-line comment. Triple quotes span several lines.'),
+// Book objectives (Session 3): assignment, logical, membership, identity
+C(4,'P','What is the output?','x = 10\nx -= 3\nx *= 2\nprint(x)',['14','17','4','20'],0,'10 - 3 = 7, then 7 * 2 = 14.'),
+C(4,'P','What is the output?','x = 7\nx %= 3\nprint(x)',['1','2','2.33','21'],0,'x %= 3 means x = x % 3, and 7 % 3 = 1.'),
+C(4,'P','What is the output?','x = 2\nx **= 3\nprint(x)',['8','6','9','5'],0,'x **= 3 means x = 2 ** 3 = 8.'),
+C(4,'P','What is the output?','x = 9\nx //= 2\nprint(x)',['4','4.5','5','1'],0,'9 // 2 = 4.'),
+C(4,'P','What is the output?','print(not (5 > 3) or 2 == 2)',['True','False','Error','None'],0,'not True = False, then False or True = True.'),
+C(4,'P','What is the output?','a = 5\nprint(a > 1 and a < 4)',['False','True','Error','5'],0,'5 < 4 is False, and "and" needs both True.'),
+C(4,'P','What is the output?','print("py" in "python")',['True','False','Error','py'],0,'in also checks for text inside a string.'),
+C(4,'P','What is the output?','nums = [1, 2, 3]\nprint(4 not in nums)',['True','False','Error','4'],0,'4 is not in the list, so "not in" gives True.'),
+C(4,'P','What is the output?','x = [1, 2]\ny = x\nprint(x is y)',['True','False','Error','[1, 2]'],0,'y = x makes both names point to the same list object.'),
+C(4,'P','What is the output?','x = [1, 2]\ny = [1, 2]\nprint(x == y, x is y)',['True False','True True','False False','False True'],0,'== compares values (equal). is compares identity (two different lists).'),
+C(4,'P','What is the output?','x = None\nprint(x is not None)',['False','True','None','Error'],0,'x is None, so "is not None" is False.'),
+M(4,'T','What is the difference between == and is?',['== compares values; is checks whether both are the same object','They are exactly the same','is compares values; == checks the object','== assigns a value'],0,'== is a comparison operator. is is an identity operator.'),
+// Book objectives (Session 5): in-built and user-defined functions
+M(4,'T','Which is an in-built (built-in) Python function?',['len()','my_total()','greet()','area()'],0,'Built-ins come with Python: print, input, len, type, int, float, str, max, min, sum, abs, round, range.'),
+M(4,'T','A user-defined function is created with the keyword:',['def','function','func','define'],0,'def name(parameters): followed by an indented body.'),
+C(4,'P','What is the output?','print(type(3.0))',["<class 'float'>","<class 'int'>","<class 'str'>",'3.0'],0,'3.0 has a decimal point, so it is a float.'),
+C(4,'P','What is the output?','print(int("7") + float("2.5"))',['9.5','72.5','9','Error'],0,'int("7") = 7, float("2.5") = 2.5, and 7 + 2.5 = 9.5.'),
+C(4,'P','What is the output?','print(str(5) + "5")',['55','10','5 5','Error'],0,'str(5) is "5", and "5" + "5" joins the text: "55".'),
+C(4,'P','What is the output?','def add(a, b=2):\n    return a + b\n\nprint(add(3), add(3, 4))',['5 7','5 5','7 7','Error'],0,'b defaults to 2 when not given: 3 + 2 = 5, then 3 + 4 = 7.'),
+C(4,'P','What is the output?','def f(x):\n    return x * 2\n    print("done")\n\nprint(f(4))',['8','done\n8','8\ndone','4'],0,'return ends the function, so print("done") never runs.'),
+C(4,'P','What is the output?','def f():\n    print("A")\n\nx = f()\nprint(x)',['A\nNone','A\nA','None','A'],0,'f prints A but returns nothing, so x is None.'),
 
 // ───────────────────── CHAPTER 5 · AI concepts, mechanics, ethics ─────────────────────
 M(5,'T','Artificial Intelligence is best defined as:',['The ability of machines to simulate human intelligence such as learning, reasoning and problem-solving','Any computer that is connected to the internet','A database of human knowledge','A faster type of processor'],0,'AI = machines performing tasks that normally need human intelligence.'),

@@ -135,15 +135,13 @@ function home(){
   app.innerHTML = `
   <div class="card"><h2>Final exam: 50 questions = 50 marks</h2>
   <p class="muted" style="margin:0">25 theory (multiple choice, true/false) + 25 practical. It covers Chapters 3, 4, 5 and 6. Your target is <b>50/50</b>.</p></div>
-  <div class="card"><h3 style="margin-top:0">Plan until 22 December</h3>
+  <div class="card"><h3 style="margin-top:0">Final plan</h3>
   <table><tr><th>Day</th><th>Do this</th></tr>
-  <tr><td>Dec 17</td><td>Cheat sheet Ch 3 + 4 → Practice Ch 3 and Ch 4 (all questions once)</td></tr>
-  <tr><td>Dec 18</td><td>Cheat sheet Ch 5 + 6 → Practice Ch 5 and Ch 6 → Mock exam #1</td></tr>
-  <tr><td>Dec 19</td><td>Clear the Mistakes list → Mock exam #2</td></tr>
-  <tr><td>Dec 20</td><td>Mock #3 + #4. Run the Python questions in IDLE if any surprise you</td></tr>
-  <tr><td>Dec 21</td><td>Mock #5, clear Mistakes, reread the cheat sheet. Sleep early</td></tr>
-  <tr><td>Dec 22</td><td>Exam. Bring your university ID, wear national dress, arrive 15 minutes early</td></tr></table>
-  <p class="small muted">Goal: score 48 or more on every mock in a row before exam day.</p></div>
+  <tr><td>Dec 21 · morning</td><td>Read Ch 5 → Practice Ch 5 (all matching)</td></tr>
+  <tr><td>Dec 21 · afternoon</td><td>Read Ch 6 → Practice Ch 6 (all matching)</td></tr>
+  <tr><td>Dec 21 · evening</td><td>Cheat sheet Ch 3 + 4 → Mock #1 → clear Mistakes → Mock #2. Sleep early</td></tr>
+  <tr><td>Dec 22</td><td>Mistakes tab + cheat sheet only, nothing new. Exam: bring your university ID, wear national dress, arrive 15 minutes early</td></tr></table>
+  <p class="small muted">Goal: 48 or more on your last mock before the exam.</p></div>
   <div class="card"><h3 style="margin-top:0">Question bank: ${BANK.length} questions</h3>
   <div class="small">${[3,4,5,6].map(c=>`${CH[c]}: <b>${n(c)}</b>`).join(' · ')}</div>
   <div class="small muted" style="margin-top:4px">Mistakes waiting: <b>${mist}</b></div>
