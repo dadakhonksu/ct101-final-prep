@@ -7,16 +7,16 @@
 <meta name="description" content="CT101 final exam practice (KSU): 322 questions on PowerPoint, Python, AI, generative AI and agents. مراجعة وأسئلة تجريبية للاختبار النهائي لمقرر تقن 101 مهارات الحاسب الآلي والذكاء الاصطناعي، جامعة الملك سعود: بوربوينت، بايثون، الخوارزميات، الذكاء الاصطناعي، هندسة الأوامر والوكلاء.">
 <meta name="keywords" content="CT101, CT 101, تقن 101, مهارات الحاسب الآلي, الذكاء الاصطناعي, اختبار نهائي, اختبار تجريبي, جامعة الملك سعود, السنة الأولى المشتركة, بوربوينت, بايثون, خوارزميات, مخطط انسيابي, هندسة الأوامر, وكلاء الذكاء الاصطناعي, KSU, mock exam">
 <meta property="og:title" content="CT101 Final — Mock Exams | اختبار تجريبي تقن 101">
-<meta property="og:description" content="322 practice questions for the CT101 final (chapters 3–6). أسئلة تجريبية للاختبار النهائي مع البحث بالعربي.">
+<meta property="og:description" content="Practice questions for the CT101 final (chapters 3–6). أسئلة تجريبية للاختبار النهائي مع البحث بالعربي.">
 <style>.ar{direction:rtl;font-family:"Segoe UI",Tahoma,sans-serif}</style>
 <script>{const t=localStorage.getItem('ct101.theme');if(t==='"light"'||t==='"dark"')document.documentElement.dataset.theme=JSON.parse(t)}</script>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--muted:#5d6b78;--line:#dde3e8;--accent:#2952cc;--accent-soft:#e6ecfb;
---good:#15803d;--good-soft:#e5f5ea;--bad:#b91c1c;--bad-soft:#fbe8e8;--warn:#b45309;--warn-soft:#fdf1e2;--code:#0f172a;--codefg:#e2e8f0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#1c2850;
---good:#4ade80;--good-soft:#123122;--bad:#f87171;--bad-soft:#3a1717;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#1c2850;
---good:#4ade80;--good-soft:#123122;--bad:#f87171;--bad-soft:#3a1717;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}
+:root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--muted:#5d6b78;--line:#dde3e8;--accent:#2952cc;--accent-soft:#d5e0fc;--on:#fff;
+--good:#15803d;--good-soft:#bfe8cc;--bad:#b91c1c;--bad-soft:#f9c9c9;--warn:#b45309;--warn-soft:#fdf1e2;--code:#0f172a;--codefg:#e2e8f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#263770;--on:#0b1216;
+--good:#4ade80;--good-soft:#17472e;--bad:#f87171;--bad-soft:#5a1f1f;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#263770;--on:#0b1216;
+--good:#4ade80;--good-soft:#17472e;--bad:#f87171;--bad-soft:#5a1f1f;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light}
 .theme{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
 .filter{display:flex;gap:6px;margin-top:10px}
@@ -34,7 +34,7 @@ main{max-width:900px;margin:auto;padding:20px 16px 80px}
 h2{font-size:20px;margin:0 0 6px} h3{font-size:16px;margin:16px 0 6px}
 .muted{color:var(--muted)} .small{font-size:13px}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 16px;border-radius:9px;font:inherit;font-size:15px;cursor:pointer}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chips label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:14px}
@@ -45,7 +45,9 @@ pre.code{background:var(--code);color:var(--codefg);padding:12px 14px;border-rad
 .opt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
 .opt:hover{border-color:var(--accent)}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
-.opt.sel .k{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.opt.sel,.opt.right,.opt.wrong{border-width:2.5px;font-weight:600}
+.opt.right .k{background:var(--good);border-color:var(--good);color:var(--on)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--on)}
 .opt.right{border-color:var(--good);background:var(--good-soft)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .opt.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:14px}
@@ -54,11 +56,12 @@ pre.code{background:var(--code);color:var(--codefg);padding:12px 14px;border-rad
 .tag.p{background:var(--warn-soft);color:var(--warn)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;margin-top:10px}
 .grid button{height:34px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:13px;cursor:pointer}
-.grid button.ans{background:var(--accent-soft);border-color:var(--accent)}
-.grid button.cur{outline:2px solid var(--accent)}
+.grid button.ans,.grid button.ok,.grid button.no{color:var(--on);font-weight:700}
+.grid button.ans{background:var(--accent);border-color:var(--accent)}
+.grid button.cur{outline:3px solid var(--fg);outline-offset:1px}
 .grid button.flag{box-shadow:inset 0 -3px 0 var(--warn)}
-.grid button.ok{background:var(--good-soft);border-color:var(--good)}
-.grid button.no{background:var(--bad-soft);border-color:var(--bad)}
+.grid button.ok{background:var(--good);border-color:var(--good)}
+.grid button.no{background:var(--bad);border-color:var(--bad)}
 .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}
 .timer.low{color:var(--bad)}
 .big{font-size:44px;font-weight:800;line-height:1}
@@ -126,7 +129,7 @@ function qHTML(it, idx, total, reveal){
     let cls='opt'+(mono?' mono':'');
     if(reveal){ if(oi===q.a) cls+=' right'; else if(it.pick===oi) cls+=' wrong'; }
     else if(it.pick===oi) cls+=' sel';
-    return `<button class="${cls}" data-oi="${oi}" ${reveal?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(q.o[oi])}</span></button>`;
+    return `<button class="${cls}" data-oi="${oi}" ${reveal?'disabled':''}><span class="k">${reveal&&oi===q.a?'✔':reveal&&it.pick===oi?'✘':'ABCD'[k]}</span><span>${esc(q.o[oi])}</span></button>`;
   }).join('');
   return `<div class="small muted">Question ${idx+1} of ${total}</div>
   <div style="margin:6px 0"><span class="tag ${q.t==='P'?'p':''}">${q.t==='P'?'Practical':'Theory'}</span><span class="tag">${CH[q.c]}</span></div>
@@ -189,7 +192,22 @@ function tick(){
   const el=$('#clock'); el.textContent=`${m}:${String(s).padStart(2,'0')}`; el.classList.toggle('low',left<5*60000);
   if(left<=0) submitMock();
 }
+const isWrong = x => x.pick!==x.q.a;
+const viewTabs = () => { const w=exam.items.filter(isWrong).length; return `<div class="row" style="margin-top:14px">
+  <button class="btn ${exam.view==='wrong'?'primary':''}" onclick="setView('wrong')" ${w?'':'disabled'}>Only my mistakes (${w})</button>
+  <button class="btn ${exam.view==='all'?'primary':''}" onclick="setView('all')">All 50 questions</button>
+  <button class="btn" onclick="go('mock')">New mock</button></div>`; };
+function setView(v){ exam.view=v; renderMock(); }
+// After submitting: the score, then every wrong question with its explanation on one page.
+function renderReview(){
+  const N=exam.items.length;
+  app.innerHTML=resultHTML()+exam.items.map((x,i)=>isWrong(x)?`<div class="card">${qHTML(x,i,N,true)}</div>`:'').join('')
+    +`<div class="card"><p style="margin:0">That was the last one. These questions are also in <b>Mistakes</b>, where you can answer them again.</p>
+    <div class="row" style="margin-top:12px"><button class="btn primary" onclick="go('mistakes')">Practise my mistakes</button><button class="btn" onclick="scrollTo({top:0,behavior:'smooth'})">Back to top</button></div></div>`;
+  window.scrollTo({top:0});
+}
 function renderMock(){
+  if(exam.done&&exam.view==='wrong') return renderReview();
   const it = exam.items[exam.cur], N=exam.items.length, answered=exam.items.filter(x=>x.pick!=null).length;
   app.innerHTML = `<div class="card">${qHTML(it,exam.cur,N,exam.done)}
    <div class="row" style="margin-top:14px">
@@ -199,9 +217,9 @@ function renderMock(){
     <span style="flex:1"></span>
     ${exam.done?`<button class="btn" id="nextWrong" ${exam.items.some((x,i)=>i>exam.cur&&x.pick!==x.q.a)?'':'disabled'}>Next wrong →</button><button class="btn primary" onclick="go('mock')">New mock</button>`:`<button class="btn primary" id="submit">Submit (${answered}/${N})</button>`}
    </div></div>
-   <div class="card"><div class="small muted">${exam.done?'Green = correct, red = wrong':'Questions 1–25 theory, 26–50 practical. Orange underline = flagged'}</div>
+   <div class="card"><div class="small muted">${exam.done?'Green = correct, red = wrong':'Questions 1–25 theory, 26–50 practical. Blue = answered, orange underline = flagged'}</div>
    <div class="grid">${exam.items.map((x,i)=>`<button data-i="${i}" class="${i===exam.cur?'cur ':''}${exam.done?(x.pick===x.q.a?'ok':'no'):((x.pick!=null?'ans ':'')+(x.flag?'flag':''))}">${i+1}</button>`).join('')}</div></div>
-   ${exam.done?resultHTML():''}`;
+   `; if(exam.done) app.insertAdjacentHTML('afterbegin',resultHTML());
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.oi; if(exam.cur<N-1&&!it.flag){exam.cur++;} renderMock();});
   app.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{exam.cur=+b.dataset.i;renderMock()});
   $('#prev').onclick=()=>{exam.cur--;renderMock()}; $('#next').onclick=()=>{exam.cur++;renderMock()};
@@ -209,7 +227,7 @@ function renderMock(){
   if(!exam.done){ $('#flag').onclick=()=>{it.flag=!it.flag;renderMock()};
     $('#submit').onclick=()=>{const left=N-answered, fl=exam.items.filter(x=>x.flag).length;
       if((left||fl)&&!confirm(`${left} unanswered, ${fl} flagged. Submit anyway?`))return; submitMock();}; }
-  window.scrollTo({top:0});
+  window.scrollTo({top:exam.done?app.children[1].offsetTop-$('header').offsetHeight-10:0});
 }
 function submitMock(){
   if(exam.done) return; exam.done=true; stopClock();
@@ -217,7 +235,7 @@ function submitMock(){
   let s=0,t=0,p=0; exam.items.forEach(x=>{const ok=x.pick===x.q.a; markMistake(x.q,!ok); if(ok){s++; x.q.t==='T'?t++:p++;}});
   exam.score={s,t,p};
   const h=store.get('history',[]); h.push({d:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),s,t,p,m:Math.round((Date.now()-exam.start)/60000)}); store.set('history',h);
-  exam.cur=exam.items.findIndex(x=>x.pick!==x.q.a); if(exam.cur<0) exam.cur=0;
+  exam.cur=Math.max(0,exam.items.findIndex(isWrong)); exam.view=exam.items.some(isWrong)?'wrong':'all';
   renderMock();
 }
 function resultHTML(){
@@ -226,7 +244,7 @@ function resultHTML(){
   return `<div class="card"><div class="row" style="gap:20px"><div class="big">${s}<span class="muted" style="font-size:22px">/50</span></div>
   <div>Theory <b>${t}/25</b> · Practical <b>${p}/25</b><br><span class="small muted">${s===50?'Perfect. Do it again tomorrow with new questions.':s>=47?'Very close. Review the red questions and clear your Mistakes list.':'Review every red question, then practise the weakest chapter.'}</span></div></div>
   <table style="margin-top:12px">${Object.entries(by).map(([c,[a,n]])=>`<tr><td>${CH[c]}</td><td><b>${a}/${n}</b></td><td style="width:40%"><div class="progress"><div style="width:${a/n*100}%"></div></div></td></tr>`).join('')}</table>
-  <p class="small muted">The view jumped to your first wrong answer. Click red numbers in the grid to review the others. Wrong answers were added to <b>Mistakes</b>.</p></div>`;
+${viewTabs()}</div>`;
 }
 
 // ---------- PRACTICE / MISTAKES ----------
