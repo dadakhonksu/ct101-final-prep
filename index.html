@@ -63,7 +63,7 @@ pre.code{background:var(--code);color:var(--codefg);padding:12px 14px;border-rad
 .timer.low{color:var(--bad)}
 .big{font-size:44px;font-weight:800;line-height:1}
 table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
-.sheet ul{margin:4px 0 8px;padding-left:20px} .sheet li{margin:2px 0}
+.sheet table{margin:8px 0 20px} .sheet ul{margin:4px 0 8px;padding-left:20px} .sheet li{margin:2px 0}
 .sheet code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:14px}
 .progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}
 .progress>div{height:100%;background:var(--accent)}
@@ -372,28 +372,81 @@ function sheet(){
   <li><b>User-defined</b>: <code>def name(parameters):</code> + indented body. It runs only when <b>called</b>. <code>return</code> sends a value back; <code>print</code> only shows it.</li>
   <li><code>len("Python")</code>→6 · <code>max([3,9,2])</code>→9 · <code>round(3.756, 1)</code>→3.8 · <code>abs(-7)</code>→7 · <code>sum([1,2,3])</code>→6</li></ul></div>
 
-  <div class="card sheet"><h2>Ch 5 · AI concepts, mechanics, ethics</h2><ul>
-  <li>History: Turing Test (1950) · <b>McCarthy</b> coins "AI" at <b>Dartmouth 1956</b> · ELIZA chatbot 1966 · <b>AI Winter 1970s</b> (funding cut, unmet promises) · Deep Blue beats Kasparov 1997 · Watson wins Jeopardy! 2011 · AlphaGo 2016 · ChatGPT 2022</li>
-  <li>Characteristics: Learning, Reasoning, Problem-solving, Adaptability, Perception, Decision-making</li>
-  <li>Types: <b>Narrow/Weak</b> (one task, the only type that exists today) · <b>General/Strong</b> (human-level, theoretical) · <b>Super</b> (beyond humans, hypothetical)</li>
-  <li>Fields: ML (learns from data) ⊃ Deep Learning (many-layer neural networks) · NLP (language) · Computer Vision (images) · Generative AI (creates content)</li>
-  <li>Industries: Healthcare (diagnosis), Finance (fraud detection), Social media (recommendations, moderation), Education (personalized learning)</li>
-  <li>Problem types: <b>Classification</b> = a category (spam?) · <b>Regression</b> = a number (price) · <b>Clustering</b> = groups without labels · <b>Optimization</b> = the best choice (route)</li>
-  <li>Data: structured (tables) · unstructured (images, audio, text) · semi-structured (JSON/XML)</li>
-  <li>Preparation: <b>Collection → Cleaning → Labeling → Splitting</b> (training is the bigger part, e.g. 80/20)</li>
-  <li><b>Overfitting</b> = great on training data, bad on new data (memorized) · <b>Underfitting</b> = bad on both (too simple) · Accuracy = correct ÷ total · error analysis · continuous learning · humans stay involved</li>
-  <li>Ethics: bias, privacy, transparency/explainability, accountability, safety, jobs</li>
-  <li>Saudi Arabia: <b>SDAIA</b> = Saudi Data & AI Authority (2019) · Vision 2030: diversify away from oil, smart government (Absher, Tawakkalna), mega projects (NEOM, The Line) · careers: ML engineer, data scientist, AI researcher, NLP / CV engineer</li></ul></div>
+  <div class="card sheet"><h2>Ch 5 · AI concepts, mechanics, ethics</h2>
+  <h3>Introduction & types (Session 1)</h3><ul>
+  <li><b>AI</b> = systems that perform tasks needing human intelligence. It needs <b>data</b>.</li>
+  <li>History: <b>Turing Test 1950</b> · McCarthy, <b>Dartmouth 1956</b> · ELIZA 1966 · <b>AI Winter 1970s</b> (cause: <b>limited computing power</b>; research and funding declined) · Deep Blue 1997 · Watson 2011 · AlphaGo 2016 · ChatGPT 2022</li>
+  <li><b>6 characteristics</b>: Learning, Reasoning, Problem-solving, Adaptability, Perception, Decision-making</li></ul>
+  <table><tr><th>Type</th><th>Meaning</th><th>Exists?</th></tr>
+  <tr><td><b>Narrow / Weak</b></td><td>One task (Siri, spam filter)</td><td>Yes, all AI today</td></tr>
+  <tr><td><b>General / Strong</b></td><td>Any human task</td><td>No, theoretical</td></tr>
+  <tr><td><b>Super</b></td><td>Beyond humans</td><td>No, hypothetical</td></tr></table>
+  <table><tr><th>Field</th><th>Key words</th></tr>
+  <tr><td><b>Machine Learning</b></td><td>learns from data without explicit programming</td></tr>
+  <tr><td><b>Deep Learning</b></td><td>multi-layered <b>neural networks</b> (modeled after the brain)</td></tr>
+  <tr><td><b>NLP</b></td><td>human language</td></tr>
+  <tr><td><b>Computer Vision</b></td><td>images and visual data</td></tr>
+  <tr><td><b>Generative AI</b></td><td>creates new content</td></tr></table>
+  <ul><li>Applications: Healthcare (diagnosis) · Finance (<b>fraud detection</b>) · Education (personalized learning) · Social media (recommendations)</li></ul>
+  <h3>How AI works (Session 2)</h3><ul>
+  <li>First step = <b>define the problem clearly</b>. <b>4 components</b>: Inputs · Outputs · Goals and success criteria · Constraints and limitations</li></ul>
+  <table><tr><th>Problem type</th><th>Output</th><th>Example</th></tr>
+  <tr><td><b>Classification</b></td><td>a category</td><td>spam / not spam</td></tr>
+  <tr><td><b>Regression</b></td><td>a <b>number</b></td><td>price, temperature</td></tr>
+  <tr><td><b>Clustering</b></td><td>groups, <b>unlabeled</b> data</td><td>customer segments</td></tr>
+  <tr><td><b>Decision-making</b></td><td>the best choice</td><td>delivery route</td></tr>
+  <tr><td><b>Pattern recognition</b></td><td>patterns in data</td><td>faces, speech</td></tr></table>
+  <ul><li>Role of data: <b>Quality, Diversity, Representativeness</b> · structured (tables), semi-structured (JSON), unstructured (images, text)</li>
+  <li>Data preparation: <b>Collection → Cleaning → Labeling → Splitting</b> (to test on <b>unseen</b> data)</li>
+  <li><b>Overfitting</b> = good on training data, bad on new data · <b>Underfitting</b> = bad on both</li>
+  <li>Accuracy = correct ÷ total · Error analysis · Continuous learning · Human oversight: <b>augmentation</b> and human judgment</li></ul>
+  <h3>Ethics & Saudi Arabia (Session 3)</h3><ul>
+  <li><b>5 challenges</b>: Bias and fairness · Privacy and data protection · Transparency and explainability (no "<b>black box</b>") · Accountability and responsibility · Security and misuse</li>
+  <li>AI has no moral judgment. Responsibility stays with <b>humans and institutions</b>.</li></ul>
+  <table><tr><th>Name</th><th>What it is</th></tr>
+  <tr><td><b>SDAIA</b></td><td>Saudi Data & AI Authority: oversees data and AI</td></tr>
+  <tr><td><b>NSDAI</b></td><td>National Strategy for Data and AI: make the Kingdom a global leader in AI</td></tr>
+  <tr><td><b>AI Governance Framework</b></td><td>fairness, transparency, accountability</td></tr>
+  <tr><td><b>Vision 2030</b></td><td>national plan to diversify the economy</td></tr>
+  <tr><td><b>NEOM, The Line</b></td><td>AI-powered mega projects</td></tr>
+  <tr><td><b>Absher</b></td><td>AI-enabled public services</td></tr></table>
+  <ul><li>Key sectors: Healthcare, Education, Energy, Public services</li></ul></div>
 
-  <div class="card sheet"><h2>Ch 6 · Generative AI, prompts, agents</h2><ul>
-  <li>Generative AI creates <b>new</b> content (text, image, audio, video, code) from patterns learned in data. LLMs predict the next token.</li>
-  <li>Prompt = the instruction you give. Types: <b>zero-shot</b> (no examples), <b>one-/few-shot</b> (examples), <b>role</b> ("You are a…"), <b>chain-of-thought</b> ("step by step"). Good prompts are clear and specific, with context, format and constraints, and you refine them.</li>
-  <li>Risks: <b>hallucination</b> (confident and false), bias, over-reliance (losing independent thinking), privacy, intellectual property, ethics</li>
-  <li>Agent = perceives, decides and acts autonomously toward goals. <b>Physical</b> (robots, self-driving cars, drones) vs <b>digital</b> (chatbots, assistants)</li>
-  <li>Components: <b>Perception · Memory · Reasoning · Action · Learning</b></li>
-  <li>Environments: fully observable (chess) vs partially observable (poker, driving) · deterministic vs non-deterministic (traffic) · static (crossword) vs dynamic (traffic)</li>
-  <li>Agent types: <b>Simple reflex</b> (if-then on the current percept, e.g. a thermostat) · <b>Model-based reflex</b> (internal model, e.g. a robot vacuum) · <b>Goal-based</b> (plans to reach a goal, e.g. GPS) · <b>Utility-based</b> (picks the <i>best</i> outcome) · <b>Learning</b> (improves with experience)</li>
-  <li>Limits: data quality, ethics and safety, reliability, <b>distributional shift</b> (real data ≠ training data), need for <b>human oversight</b></li></ul></div>`;
+  <div class="card sheet"><h2>Ch 6 · Prompt engineering & AI agents</h2>
+  <h3>Generative AI (Session 1)</h3><ul>
+  <li>Creates <b>new content</b> by <b>predicting patterns</b> from training data. It does not understand like humans and does not act on its own.</li>
+  <li><b>4 capabilities</b>: Text, Image, Video, Audio · <b>3 limitations</b>: <b>Hallucination</b> (sounds right but false), <b>Dataset bias</b>, <b>Over-reliance</b> (less independent thinking)</li>
+  <li>Prompt = the user's input. <b>Prompt engineering</b> = designing and refining prompts (a communication skill, not programming). Always verify outputs.</li></ul>
+  <table><tr><th>Prompt type</th><th>How to spot it</th></tr>
+  <tr><td><b>Zero-shot</b></td><td>direct request, <b>no examples</b></td></tr>
+  <tr><td><b>Few-shot</b></td><td>"Example 1… Example 2… Now…"</td></tr>
+  <tr><td><b>Instructional</b></td><td>direct task with format, length or audience</td></tr>
+  <tr><td><b>Role-based</b></td><td>"You are a teacher…"</td></tr>
+  <tr><td><b>Contextual</b></td><td>gives background or situation</td></tr>
+  <tr><td><b>Chain-of-thought</b></td><td>"step by step" before the answer</td></tr></table>
+  <h3>AI agents (Session 2)</h3><ul>
+  <li>Agent = <b>perceives its environment and takes actions</b> toward a goal; adapts and decides on its own. <b>Physical</b>: robot, self-driving car · <b>Digital</b>: chatbot, virtual assistant</li></ul>
+  <table><tr><th>5 components</th><th>Job</th></tr>
+  <tr><td><b>Perception</b></td><td>collects data with <b>sensors</b></td></tr>
+  <tr><td><b>Memory</b></td><td>stores information: short-term, long-term</td></tr>
+  <tr><td><b>Reasoning</b></td><td>decides: rule-based (if–then), planning and optimization</td></tr>
+  <tr><td><b>Action</b></td><td>carries out: physical actions, digital outputs, control signals</td></tr>
+  <tr><td><b>Learning</b></td><td>improves from data and feedback</td></tr></table>
+  <table><tr><th>Learning</th><th>Key words</th></tr>
+  <tr><td><b>Supervised</b></td><td>labeled data, like a teacher</td></tr>
+  <tr><td><b>Unsupervised</b></td><td>no labels, finds groups</td></tr>
+  <tr><td><b>Reinforcement</b></td><td>rewards and penalties, trial and error</td></tr></table>
+  <table><tr><th>Environment</th><th></th><th></th></tr>
+  <tr><td><b>Observability</b></td><td>fully: sees everything (chess)</td><td>partially: some hidden (poker)</td></tr>
+  <tr><td><b>Determinism</b></td><td>deterministic: same action, same result</td><td>non-deterministic: <b>uncertainty</b></td></tr>
+  <tr><td><b>Dynamism</b></td><td>static: does not change (crossword)</td><td>dynamic: keeps changing (traffic)</td></tr></table>
+  <table><tr><th>5 agent types</th><th>Key words</th></tr>
+  <tr><td><b>Simple reflex</b></td><td>if–then, current input only (thermostat)</td></tr>
+  <tr><td><b>Model-based reflex</b></td><td>internal model (robot vacuum)</td></tr>
+  <tr><td><b>Goal-based</b></td><td>only: <b>is the goal reached?</b> (GPS)</td></tr>
+  <tr><td><b>Utility-based</b></td><td><b>how well?</b> weighs competing goals</td></tr>
+  <tr><td><b>Learning</b></td><td>improves with experience</td></tr></table>
+  <ul><li><b>4 limitations</b>: Data quality · Ethical risks · Reliability (<b>distributional shift</b>: real data ≠ training data) · Human oversight</li></ul></div>`;
 }
 
 // ---------- SEARCH (Arabic + English) ----------

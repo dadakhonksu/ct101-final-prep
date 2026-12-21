@@ -200,4 +200,13 @@ window.GLOSSARY = [
 [['وكيل متعلم'],['Learning agent']],
 [['التحول في التوزيع','انزياح التوزيع'],['Distributional shift']],
 [['إشراف بشري','رقابة بشرية'],['human oversight','Human']],
+// Added from the book pages
+[['تعلم خاضع للإشراف','التعلم الموجه'],['Supervised learning']],
+[['تعلم غير خاضع للإشراف','التعلم غير الموجه'],['Unsupervised learning']],
+[['التعلم المعزز','تعلم معزز'],['Reinforcement learning']],
+[['حوكمة','حوكمة الذكاء الاصطناعي'],['Governance']],
+[['الاستراتيجية الوطنية للبيانات'],['NSDAI']],
+[['أبشر'],['Absher']],
+[['هندسة الأوامر','هندسة التلقين'],['Prompt engineering']],
+[['الصندوق الأسود'],['Black box']],
 ];
