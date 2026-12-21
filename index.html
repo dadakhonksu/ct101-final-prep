@@ -161,7 +161,7 @@ function mockSetup(){
   <p>50 new random questions each time, built like the real paper:</p>
   <ul><li><b>25 theory</b>: Ch3 ×5, Ch4 ×6, Ch5 ×7, Ch6 ×7</li><li><b>25 practical</b>: PowerPoint tasks ×11, Python code and flowcharts ×14</li></ul>
   <p class="small muted">No feedback until you submit, like the real exam. Flag questions to come back to them.</p>
-  <div class="row"><label>Time limit: <select id="mins" class="btn" style="padding:6px"><option>45</option><option selected>60</option><option>90</option><option value="0">No limit</option></select> minutes</label>
+  <div class="row"><label>Time limit: <select id="mins" class="btn" style="padding:6px"><option>45</option><option>60</option><option selected>90</option><option value="0">No limit</option></select> minutes</label>
   <button class="btn primary" id="startBtn">Start</button></div></div>`;
   $('#startBtn').onclick = ()=>startMock(+$('#mins').value);
 }
