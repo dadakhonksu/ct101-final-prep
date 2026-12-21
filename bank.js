@@ -97,8 +97,8 @@ M(3,'T','In Slide Master view, the larger thumbnail at the top of the left pane 
 M(3,'T','Which master controls how printed handouts look (slides per page, header/footer)?',['Handout Master','Slide Master','Notes Master','Title Master'],0,'Handout Master controls the layout of printed handouts.'),
 M(3,'T','Which handout layout prints lines next to each slide for audience notes?',['3 slides per page','1 slide per page','6 slides per page','9 slides per page'],0,'The 3-slides-per-page handout includes ruled lines for notes.'),
 M(3,'P','How do you print a presentation?',['File > Print (Ctrl + P)','Insert > Print','Slide Show > Print','Design > Print'],0,'File > Print, where you also choose slides, handouts or notes pages.'),
-TF(3,'T','Copilot in PowerPoint can create a draft presentation from a prompt.',true,'Copilot can draft slides from a prompt or file, summarize a presentation and suggest designs.'),
-TF(3,'T','Copilot output should always be reviewed by the user before presenting.',true,'AI output can contain mistakes. You stay responsible for the content.'),
+OFF(TF(3,'T','Copilot in PowerPoint can create a draft presentation from a prompt.',true,'Copilot can draft slides from a prompt or file, summarize a presentation and suggest designs.')),
+OFF(TF(3,'T','Copilot output should always be reviewed by the user before presenting.',true,'AI output can contain mistakes. You stay responsible for the content.')),
 
 // Book objectives (Session 1, 2): file formats, features, visual elements
 M(3,'T','According to the book, presentation graphics software is a program used to:',['Combine text, pictures and other graphical objects on slides','Store records in database tables','Calculate numbers in cells','Edit raw audio files'],0,'It combines text, pictures and graphics on slides to tell a story to an audience.'),
