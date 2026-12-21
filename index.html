@@ -107,6 +107,9 @@ const store = {
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick = (pool,n) => shuffle(pool).slice(0,n);
+// Mock exams take the least-seen questions first, so new mocks repeat as little as possible.
+const pickFresh = (pool,n) => { const s=store.get('seen',{}); return shuffle(pool).sort((a,b)=>(s[a.id]||0)-(s[b.id]||0)).slice(0,n); };
+const markSeen = qs => { const s=store.get('seen',{}); qs.forEach(q=>s[q.id]=(s[q.id]||0)+1); store.set('seen',s); };
 // Prepare a question instance with shuffled options.
 const inst = q => { const order = q.keep ? q.o.map((_,i)=>i) : shuffle(q.o.map((_,i)=>i)); return {q, order, pick:null, flag:false}; };
 function markMistake(q, wrong){
@@ -175,7 +178,7 @@ function mockSetup(){
 function startMock(mins){
   let items=[];
   for(const t of ['T','P']) for(const [c,n] of Object.entries(BLUE[t]))
-    items.push(...pick(POOL.filter(q=>q.t===t&&q.c==c),n));
+    items.push(...pickFresh(POOL.filter(q=>q.t===t&&q.c==c),n));
   const theory = shuffle(items.filter(q=>q.t==='T')), prac = shuffle(items.filter(q=>q.t==='P'));
   exam = {items:[...theory,...prac].map(inst), cur:0, start:Date.now(), end: mins? Date.now()+mins*60000 : 0, done:false};
   if(mins){ timerId=setInterval(tick,1000); tick(); }
@@ -210,6 +213,7 @@ function renderMock(){
 }
 function submitMock(){
   if(exam.done) return; exam.done=true; stopClock();
+  markSeen(exam.items.map(x=>x.q));
   let s=0,t=0,p=0; exam.items.forEach(x=>{const ok=x.pick===x.q.a; markMistake(x.q,!ok); if(ok){s++; x.q.t==='T'?t++:p++;}});
   exam.score={s,t,p};
   const h=store.get('history',[]); h.push({d:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),s,t,p,m:Math.round((Date.now()-exam.start)/60000)}); store.set('history',h);
@@ -257,7 +261,7 @@ function renderPractice(){
   app.innerHTML=`<div class="card"><div class="small muted">${pr.label} · ${pr.right} correct so far</div><div class="progress"><div style="width:${pr.cur/N*100}%"></div></div>
    ${qHTML(it,pr.cur,N,shown)}
    ${shown?`<div class="row" style="margin-top:14px"><span style="flex:1"></span><button class="btn primary" id="nx">Next →</button></div>`:''}</div>`;
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.oi;const ok=it.pick===it.q.a;if(ok)pr.right++;markMistake(it.q,!ok);renderPractice();});
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.oi;const ok=it.pick===it.q.a;if(ok)pr.right++;markMistake(it.q,!ok);markSeen([it.q]);renderPractice();});
   if(shown){$('#nx').onclick=()=>{pr.cur++;renderPractice()};$('#nx').focus();}
 }
 document.addEventListener('keydown',e=>{
