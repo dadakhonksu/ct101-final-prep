@@ -65,6 +65,10 @@ pre.code{background:var(--code);color:var(--codefg);padding:12px 14px;border-rad
 table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
 .sheet table{margin:8px 0 20px} .sheet ul{margin:4px 0 8px;padding-left:20px} .sheet li{margin:2px 0}
 .sheet code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:14px}
+.task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}.task.done{border-color:var(--good)}
+.task textarea{width:100%;min-height:120px;background:var(--code);color:var(--codefg);border:1px solid var(--line);border-radius:8px;padding:10px;font:14px/1.5 Consolas,monospace;margin:8px 0;tab-size:4}
+.task details{margin:6px 0}.task summary{cursor:pointer;color:var(--accent);font-weight:600}.task ol{padding-left:22px;margin:6px 0}
+.flow{display:block;margin:8px auto;max-width:100%;height:auto}.flow .n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}.flow .l{fill:none;stroke:var(--fg);stroke-width:1.5}.flow text{fill:var(--fg);font:13px "Segoe UI",sans-serif;text-anchor:middle}
 .progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}
 .progress>div{height:100%;background:var(--accent)}
 </style>
@@ -76,6 +80,7 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;
     <button data-v="home" class="on">Home</button>
     <button data-v="mock">Mock exam</button>
     <button data-v="practice">Practice</button>
+    <button data-v="handson">Practical</button>
     <button data-v="mistakes">Mistakes</button>
     <button data-v="sheet">Cheat sheet</button>
     <button data-v="search">Search · بحث</button>
@@ -88,6 +93,7 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;
 
 <script src="bank.js"></script>
 <script src="glossary.js"></script>
+<script src="practical.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const app = $('#app');
@@ -138,10 +144,11 @@ function home(){
   <p class="muted" style="margin:0">25 theory (multiple choice, true/false) + 25 practical. It covers Chapters 3, 4, 5 and 6. Your target is <b>45 or more</b>.</p></div>
   <div class="card"><h3 style="margin-top:0">Final plan</h3>
   <table><tr><th>Day</th><th>Do this</th></tr>
-  <tr><td>Dec 21 · morning</td><td>Read Ch 5 → Practice Ch 5 (all matching)</td></tr>
-  <tr><td>Dec 21 · afternoon</td><td>Read Ch 6 → Practice Ch 6 (all matching)</td></tr>
-  <tr><td>Dec 21 · evening</td><td>Cheat sheet Ch 3 + 4 → Mock #1 → clear Mistakes → Mock #2. Sleep early</td></tr>
-  <tr><td>Dec 22</td><td>Mistakes tab + cheat sheet only, nothing new. Exam: bring your university ID, wear national dress, arrive 15 minutes early</td></tr></table>
+  <tr><td>Today · now</td><td>Mock #1 (90 minutes, no book) → clear Mistakes</td></tr>
+  <tr><td>Today · next</td><td>Practical tab: 1 or 2 random tests, programs in IDLE, flowcharts on paper</td></tr>
+  <tr><td>Today · evening</td><td>Mock #2 → Mistakes → cheat sheet. Sleep early</td></tr>
+  <tr><td>Dec 22 · morning</td><td>Mock #3, finished by 11:00 → Mistakes → quick look at the cheat sheet. Stop by 13:00</td></tr>
+  <tr><td>Dec 22 · 3:00 PM</td><td><b>Exam.</b> Be there by 2:45 PM with your university ID and national dress</td></tr></table>
   <p class="small muted">Goal: 45 or more on your last mock before the exam.</p></div>
   <div class="card"><h3 style="margin-top:0">Question bank: ${POOL.length} questions</h3>
   <div class="small">${[3,4,5,6].map(c=>`${CH[c]}: <b>${n(c)}</b>`).join(' · ')}</div>
@@ -515,7 +522,58 @@ function search(){
 }
 
 // ---------- routing ----------
-const views={home,mock:mockSetup,practice:practiceSetup,mistakes,sheet,search};
+// ---------- PRACTICAL (write programs, draw flowcharts, PowerPoint tasks) ----------
+function flowSVG(f){
+  const H=38,G=26,W=150; let out='',y=8; const cx=f.k==='linear'?100:f.k==='decision'?210:190;
+  const line=d=>{out+=`<path class="l" marker-end="url(#ah)" d="${d}"/>`};
+  const label=(x,y,t)=>{out+=`<text x="${x}" y="${y}">${t}</text>`};
+  const node=(x,y,[s,t])=>{const a=x-W/2,b=x+W/2;
+    out+=s==='o'?`<rect class="n" x="${a+15}" y="${y}" width="${W-30}" height="${H}" rx="19"/>`
+      :s==='p'?`<path class="n" d="M${a+14} ${y}H${b}L${b-14} ${y+H}H${a}Z"/>`:`<rect class="n" x="${a}" y="${y}" width="${W}" height="${H}"/>`;
+    label(x,y+H/2+5,esc(t));};
+  const D=64,dw=82;
+  f.pre.forEach((n,i)=>{node(cx,y,n);y+=H;if(i<f.pre.length-1||f.k!=='linear'){line(`M${cx} ${y}V${y+G}`);y+=G;}});
+  if(f.k==='linear') return wrap(200,y+8);
+  const dy=y; out+=`<path class="n" d="M${cx} ${y}L${cx+dw} ${y+D/2}L${cx} ${y+D}L${cx-dw} ${y+D/2}Z"/>`;label(cx,y+D/2+5,esc(f.d));
+  if(f.k==='decision'){const L=85,R=335,ny=y+D+30,ey=ny+H+34;
+    line(`M${cx-dw} ${y+D/2}H${L}V${ny}`);label(106,y+D/2-6,'Yes');line(`M${cx+dw} ${y+D/2}H${R}V${ny}`);label(314,y+D/2-6,'No');
+    node(L,ny,f.y);node(R,ny,f.x);node(cx,ey,['o','End']);
+    line(`M${L} ${ny+H}V${ey+H/2}H${cx-60}`);line(`M${R} ${ny+H}V${ey+H/2}H${cx+60}`);return wrap(420,ey+H+8);}
+  y+=D; line(`M${cx} ${y}V${y+G}`);label(cx+18,y+18,'Yes');y+=G;
+  f.y.forEach((n,i)=>{node(cx,y,n);y+=H;if(i<f.y.length-1){line(`M${cx} ${y}V${y+G}`);y+=G;}});
+  out+=`<path class="l" d="M${cx-W/2} ${y-H/2}H30V${dy-G/2}"/>`;line(`M30 ${dy-G/2}H${cx-2}`);
+  const R=370;let ry=dy+D+G;line(`M${cx+dw} ${dy+D/2}H${R}V${ry}`);label(cx+dw+18,dy+D/2-6,'No');
+  f.x.forEach((n,i)=>{node(R,ry,n);ry+=H;if(i<f.x.length-1){line(`M${R} ${ry}V${ry+G}`);ry+=G;}});
+  return wrap(455,Math.max(y,ry)+8);
+  function wrap(w,h){return `<svg class="flow" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Flowchart: ${esc(f.q)}"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs>${out}</svg>`;}
+}
+let hands='py', testSet=null;
+function handson(){
+  stopClock();
+  const done=new Set(store.get('hands',[])), all={py:PY,fc:FC,pp:PP}, names={py:'Python programs',fc:'Flowcharts',pp:'PowerPoint tasks'};
+  const kind=t=>PY.includes(t)?'py':FC.includes(t)?'fc':'pp';
+  const card=t=>{const k=kind(t); return `<div class="task ${done.has(t.id)?'done':''}" data-id="${t.id}">
+    <span class="tag p">${k==='py'?'Write a program · Session '+t.s:k==='fc'?'Draw a flowchart':'Do in PowerPoint'}</span><div class="q">${esc(t.q)}</div>
+    ${k==='py'?`<div class="small muted">The screen should look like this:</div><pre class="code">${esc(t.o)}</pre>
+      <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your program" placeholder="Write your program here, or in IDLE"></textarea>
+      <details><summary>Show solution</summary><pre class="code">${esc(t.c)}</pre>${t.n?`<div class="exp">${esc(t.n)}</div>`:''}</details>`
+    :k==='fc'?`<p class="small muted" style="margin:0">Draw it on paper first.</p><details><summary>Show flowchart</summary>${flowSVG(t)}<div class="exp">${esc(t.n)}</div></details>`
+    :`<p class="small muted" style="margin:0">Open any presentation with at least 4 slides and do each task. Click a task if you forget where it is.</p><ol>${t.t.map(([a,b])=>`<li><details><summary>${esc(a)}</summary>${esc(b)}</details></li>`).join('')}</ol>`}
+    <label class="small"><input type="checkbox" class="dn" ${done.has(t.id)?'checked':''}> I did this without looking</label></div>`;};
+  const list=testSet||all[hands], total=[...PY,...FC,...PP];
+  app.innerHTML=`<div class="card"><h2>Practical</h2><p class="muted" style="margin-top:0">Do each task yourself before you open the solution. Done: ${total.filter(t=>done.has(t.id)).length} of ${total.length}.</p>
+    <div class="row">${Object.keys(all).map(k=>`<button class="btn ${!testSet&&k===hands?'primary':''}" data-h="${k}">${names[k]}</button>`).join('')}<button class="btn ${testSet?'primary':''}" id="rnd">Random test</button></div>
+    ${testSet?'<p class="small muted">1 flowchart, 4 programs from easy to hard, and 1 PowerPoint set. Press Random test again for a new one.</p>':''}
+    ${list.map(card).join('')}</div>`;
+  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hands=b.dataset.h;testSet=null;handson();});
+  $('#rnd').onclick=()=>{testSet=[...pick(FC,1),...[2,3,4,5].flatMap(s=>pick(PY.filter(p=>p.s===s),1)),...pick(PP,1)];handson();scrollTo({top:0});};
+  app.querySelectorAll('.dn').forEach(c=>c.onchange=()=>{const t=c.closest('.task'),d=new Set(store.get('hands',[]));c.checked?d.add(t.dataset.id):d.delete(t.dataset.id);store.set('hands',[...d]);t.classList.toggle('done',c.checked);});
+  // Enter keeps the indentation and adds 4 spaces after a colon, like IDLE. Tab inserts 4 spaces.
+  app.querySelectorAll('.task textarea').forEach(x=>x.onkeydown=e=>{const ins=v=>{e.preventDefault();x.setRangeText(v,x.selectionStart,x.selectionEnd,'end');};
+    if(e.key==='Tab'&&!e.shiftKey)ins('    '); else if(e.key==='Enter'&&!e.isComposing){const l=x.value.slice(0,x.selectionStart).split('\n').pop();ins('\n'+l.match(/^ */)[0]+(l.trimEnd().endsWith(':')?'    ':''));}});
+}
+
+const views={home,mock:mockSetup,practice:practiceSetup,mistakes,handson,sheet,search};
 function go(v){
   if(exam&&!exam.done){ if(!confirm('Leave the running mock exam? Your answers will be lost.'))return; exam=null; }
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
