@@ -1,0 +1,602 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT101 · Review Before Exam · V3</title>
+<script>{const t=localStorage.getItem('ct101.theme');if(t==='"light"'||t==='"dark"')document.documentElement.dataset.theme=JSON.parse(t)}</script>
+
+<style>
+
+:root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--muted:#5d6b78;--line:#dde3e8;--accent:#2952cc;--accent-soft:#d5e0fc;--on:#fff;
+
+--good:#15803d;--good-soft:#bfe8cc;--bad:#b91c1c;--bad-soft:#f9c9c9;--warn:#b45309;--warn-soft:#fdf1e2;--code:#0f172a;--codefg:#e2e8f0}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#263770;--on:#0b1216;
+
+--good:#4ade80;--good-soft:#17472e;--bad:#f87171;--bad-soft:#5a1f1f;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}}
+
+:root[data-theme="dark"]{--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#263770;--on:#0b1216;
+
+--good:#4ade80;--good-soft:#17472e;--bad:#f87171;--bad-soft:#5a1f1f;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}
+
+:root[data-theme="light"]{color-scheme:light}
+
+
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#182f37;font:16px/1.5 "Segoe UI",Arial,sans-serif}main,header>div{max-width:890px;margin:auto;padding:22px}header{background:#102e36;color:white;border-bottom:4px solid #73e0be}header>div{padding-block:26px}h1{margin:4px 0;font-size:clamp(30px,5vw,44px);letter-spacing:-.045em;line-height:1.2}header p{margin:9px 0 0;color:#d0e4e3;font-size:15px}small{font-weight:700;letter-spacing:.12em;font-size:12px;color:#8ee7cb}nav,aside{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px;align-items:center}button,input,select{font:inherit;font-size:14px;padding:9px 12px;border:1px solid #c8d3d0;color:inherit;border-radius:8px;background:white}button,summary,select{cursor:pointer}button{font-weight:600}button[aria-pressed=true]{background:#125e55;color:white;border-color:#125e55}input{flex:1;min-width:130px}button:hover{border-color:#125e55}h2{font-size:21px;margin:23px 0 10px;letter-spacing:-.03em}details{background:white;border:1px solid #dce2dd;border-radius:12px;margin:9px 0;break-inside:avoid}summary{display:flex;gap:13px;align-items:baseline;padding:15px 18px;list-style:none;font-weight:650}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:20px;line-height:1;margin-left:auto;font-weight:400;color:#247369}details[open] summary:after{content:'−'}summary b{font:600 13px Consolas,monospace;color:#57717a}article{padding:0 20px 16px 49px}article strong{color:#006452;font-size:17px}article p{margin:5px 0 0;color:#42555c;white-space:pre-line;font-size:15px}em{font:600 12px "Segoe UI",sans-serif;color:#8e4b07;background:#fff0d2;border-radius:4px;padding:2px 6px;display:inline-block;margin-top:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102e36;color:#e7fff7;padding:15px;font:15px/1.55 Consolas,monospace;margin:12px 0 0;border-radius:8px 8px 0 0}pre+pre{background:#e6f4ee;color:#134e42;margin:0;border-radius:0 0 8px 8px;font-size:14px}footer,#stats{font-size:13px;color:#526968}footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px}footer button{padding:5px 10px;font-size:13px}a{color:#126359}section{font-size:14px;margin:30px 0}section a{display:inline-block;padding:3px 9px 3px 0}
+@media(max-width:570px){main,header>div{padding:15px}button,input,select{padding:8px 9px}input{font-size:16px;width:100%;flex-basis:100%}article{padding:0 13px 12px}summary{padding:13px;gap:8px}pre{font-size:14px}nav{gap:5px}aside button{flex:auto}}
+@media print{nav,aside,footer button,#stats{display:none}header,pre,pre+pre,header p{color:black;background:white}details{break-inside:avoid}summary:after{display:none}main{padding:0}}
+body{background:var(--bg);color:var(--fg)}
+header,button,input,select,details{background:var(--card);color:var(--fg);border-color:var(--line)}
+small,a,summary:after,summary b{color:var(--accent)}
+header p,article p,footer,#stats,#position{color:var(--muted)}
+article strong{color:var(--good)}em{background:var(--warn-soft);color:var(--warn)}
+button[aria-pressed=true],#next{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+#walk{display:flex;justify-content:space-between;gap:6px;align-items:center;margin:18px 0}
+#position{font-size:14px;font-weight:600}progress{width:100%;height:9px;accent-color:var(--accent)}
+[hidden]{display:none!important}#view{margin-bottom:15px}
+#walk button{min-width:80px}summary{font-size:17px}header a{text-decoration:none}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;white-space:pre-wrap}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.opt.sel,.opt.right,.opt.wrong{border-width:2.5px;font-weight:600}
+.opt.right .k{background:var(--good);border-color:var(--good);color:var(--on)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--on)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+
+.quiz{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.quiz h3{font-size:17px;margin:6px 0 14px;line-height:1.4}
+.quiz .opt{font-size:15px;line-height:1.45;align-items:center;overflow-wrap:anywhere}
+.quiz .opt:disabled{opacity:1}
+.quiz .opt:disabled:not(.right):not(.wrong){color:var(--muted);border-color:var(--line)}
+.quiz article{padding:12px 0 0}
+.quiz article strong{white-space:pre-wrap;overflow-wrap:anywhere}.quiz .bad{color:var(--bad)}
+.meta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.quiz pre.prompt{margin:0 0 12px;border-radius:8px}
+#results{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0}
+#score{margin-right:auto;font-weight:600;font-size:14px}
+#results button{font-size:13px;padding:6px 9px}
+#retry[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:var(--on)}
+.opt .mark{margin-left:auto;font-weight:bold}
+@media(max-width:570px){.quiz{padding:12px}.quiz .opt{padding:9px;gap:7px}.meta{font-size:12px}#score{width:100%}}
+</style>
+<header><div><small><a href="index.html">← CT101 home</a> &nbsp; / &nbsp; <a href="review-before-exam.html">Version 1</a> &nbsp; / &nbsp; <a href="review-v2.html">Version 2</a> &nbsp; / &nbsp; VERSION 3</small><h1>Review Before Exam · V3</h1><p>20 questions in message order. Pick an answer to see the correct choice and practical steps.</p></div></header>
+<main><button id="view">Browse all questions</button>
+<select id="size" aria-label="Questions per set"><option value="5">5 per set</option><option value="10">10 per set</option></select>
+<div id="results"><span id="score" role="status"></span><button id="retry" aria-pressed="false">Missed (0)</button><button id="reset">Reset quiz</button></div><div id="step"><div id="position" aria-live="polite"></div><progress id="progress" max="20"></progress></div>
+<div id="filters" hidden><nav id="topics" aria-label="Topic"></nav>
+<aside><input id="search" type="search" aria-label="Search" placeholder="Search questions, answers or code"><select id="photo" aria-label="Filter by message"><option value="">All messages</option></select><button id="saved" aria-pressed="false">Saved (0)</button></aside>
+<div id="stats" aria-live="polite"></div></div><div id="cards"></div>
+<div id="walk"><button id="prev">← Back</button><button id="reveal">Show answers</button><button id="next">Next →</button></div>
+<section><h2>Study notes</h2>Practice choices fill gaps in the four messages. The first PowerPoint task has separate questions for inserting and centering the arrow. Shortcuts are for Windows.<br>
+<a href="https://www.vision2030.gov.sa/en/overview">Saudi Vision 2030</a>
+<a href="https://support.microsoft.com/en-gb/powerpoint/create-and-present-a-custom-show">Custom shows</a>
+<a href="https://support.microsoft.com/en-us/office/graphics-visuals/align-or-arrange-objects">Alignment</a>
+<a href="https://support.microsoft.com/en-gb/powerpoint/add-a-motion-path-animation-effect">Motion paths</a></section></main>
+<script>
+const data=[
+  {
+    "ref": "1",
+    "group": "Python",
+    "q": "What happens when Python runs this three-branch conditional?",
+    "options": [
+      "It prints positive",
+      "It prints zero",
+      "SyntaxError",
+      "NameError"
+    ],
+    "correct": 2,
+    "a": "SyntaxError",
+    "w": "The first if line needs a colon after 0. Python parses the whole statement before executing a branch. The original numbers were missing, so this example recreates the error.",
+    "c": "",
+    "out": "",
+    "prompt": "n = 10\nif n > 0\n    print(\"positive\")\nelif n == 0:\n    print(\"zero\")\nelse:\n    print(\"negative\")",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "1",
+    "group": "Flowcharts",
+    "q": "Which flowchart shape represents a processing step?",
+    "options": [
+      "Diamond",
+      "Rectangle",
+      "Parallelogram",
+      "Oval"
+    ],
+    "correct": 1,
+    "a": "Rectangle",
+    "w": "A calculation such as total = a + b goes in a rectangle. A diamond is a decision, a parallelogram is input or output, and an oval marks the start or end.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "AI & data",
+    "q": "Saudi Vision 2030 aims to reduce dependence on oil and increase dependence on natural gas.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": 1,
+    "a": "False",
+    "w": "The goal is to diversify the economy across sectors. The second half of the statement incorrectly describes a shift in dependence to a single fuel.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "True / False"
+  },
+  {
+    "ref": "2",
+    "group": "AI & data",
+    "q": "Which of the following skills may be affected by excessive dependence on AI?",
+    "options": [
+      "Critical and analytical thinking",
+      "Physical strength",
+      "Communication speed",
+      "Memory storage"
+    ],
+    "correct": 0,
+    "a": "Critical and analytical thinking",
+    "w": "When you accept an answer without checking the reasoning, you lose practice evaluating evidence and solving problems independently.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Original choices"
+  },
+  {
+    "ref": "2",
+    "group": "AI & data",
+    "q": "Which of the following is an example of regression in machine learning?",
+    "options": [
+      "House price estimation",
+      "Email classification",
+      "Image recognition",
+      "Spam detection"
+    ],
+    "correct": 0,
+    "a": "House price estimation",
+    "w": "The clue is the output. An exact price is a number. Spam versus legitimate email gives a category.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Original choices"
+  },
+  {
+    "ref": "2",
+    "group": "AI & data",
+    "q": "Which agents are more flexible than reflex agents because their behavior is guided by an objective?",
+    "options": [
+      "Simple reflex agents",
+      "Model-based reflex agents",
+      "Goal-based agents",
+      "Fixed rule systems"
+    ],
+    "correct": 2,
+    "a": "Goal-based agents",
+    "w": "Goal-based agents can consider different actions that reach a target. A utility-based question would emphasize comparing how desirable the outcomes are.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "AI & data",
+    "q": "In which environment can the same state and action produce different outcomes?",
+    "options": [
+      "Static",
+      "Fully observable",
+      "Deterministic",
+      "Non-deterministic"
+    ],
+    "correct": 3,
+    "a": "Non-deterministic",
+    "w": "Uncertainty is the clue. When outcomes have probabilities, the environment is also called stochastic. A deterministic environment gives a fixed result for a given state and action.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "AI & data",
+    "q": "An AI system chooses the best available option while respecting limits. Which capability does this illustrate?",
+    "options": [
+      "Perception",
+      "Decision making and optimization",
+      "Natural language processing",
+      "Clustering"
+    ],
+    "correct": 1,
+    "a": "Decision making and optimization",
+    "w": "For example, a route planner minimizes travel time while keeping tolls below a budget. The budget is a constraint.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Add two new slides, then insert an Up Arrow on slide 2. Which steps do you use?",
+    "options": [
+      "Ctrl+D twice → Insert → Icons",
+      "Ctrl+M twice → slide 2 → Insert → Chart",
+      "Ctrl+M twice → slide 2 → Insert → Shapes → Block Arrows → Up Arrow",
+      "Ctrl+N twice → slide 2 → Insert → Shapes"
+    ],
+    "correct": 2,
+    "a": "Ctrl+M twice → slide 2 → Insert → Shapes → Block Arrows → Up Arrow",
+    "w": "Click a slide thumbnail before pressing Ctrl+M twice. Select slide 2 and draw the Up Arrow. Your Shapes menu may label the group Arrows.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "How do you center that Up Arrow exactly in the middle of slide 2?",
+    "options": [
+      "Align to Slide → Align Center → Align Middle",
+      "Align to Slide → Align Center only",
+      "Align to Slide → Align Middle only",
+      "Home → Center text"
+    ],
+    "correct": 0,
+    "a": "Align to Slide → Align Center → Align Middle",
+    "w": "Select the arrow. Open Shape Format → Align and enable Align to Slide. Align Center handles horizontal position. Reopen Align and choose Align Middle for vertical position.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Add five new slides and display all slides as a grid. Which sequence works?",
+    "options": [
+      "Ctrl+D five times → View → Normal",
+      "Ctrl+M five times → View → Outline View",
+      "Ctrl+N five times → View → Slide Sorter",
+      "Ctrl+M five times → View → Slide Sorter"
+    ],
+    "correct": 3,
+    "a": "Ctrl+M five times → View → Slide Sorter",
+    "w": "Click a slide thumbnail first. Ctrl+M inserts a new slide. Slide Sorter displays thumbnails in a grid.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Remove slide 3 from the “CFY Student” custom show while keeping it in the presentation. What do you do?",
+    "options": [
+      "Delete slide 3 from Normal view",
+      "Edit CFY Student → select slide 3 in the custom show list → Remove → OK → Close",
+      "Hide slide 3 in Slide Sorter",
+      "Select CFY Student → Remove the entire show"
+    ],
+    "correct": 1,
+    "a": "Edit CFY Student → select slide 3 in the custom show list → Remove → OK → Close",
+    "w": "Slide Show → Custom Slide Show → Custom Shows → CFY Student → Edit. In the right-hand list, select the entry for slide 3 and remove it. Check that the original slide remains in the deck.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Duplicate slide 2 once. Which action creates an identical copy?",
+    "options": [
+      "Select slide 2 → Ctrl+M",
+      "Select slide 2 → Ctrl+N",
+      "Select the slide 2 thumbnail → Ctrl+D",
+      "Select text on slide 2 → Ctrl+D"
+    ],
+    "correct": 2,
+    "a": "Select the slide 2 thumbnail → Ctrl+D",
+    "w": "Right-clicking the thumbnail and choosing Duplicate Slide also works. The copy appears directly after the original.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "How do you apply the Facet theme to the presentation?",
+    "options": [
+      "Design → Themes → More → Facet",
+      "Home → Layout → Facet",
+      "Transitions → Facet",
+      "Design → Colors → Facet"
+    ],
+    "correct": 0,
+    "a": "Design → Themes → More → Facet",
+    "w": "Expand the Themes gallery. Hover over thumbnails to check the name and select Facet.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Add two new slides and apply Random Bars only to slide 1. Which steps are correct?",
+    "options": [
+      "Ctrl+M twice → slide 1 → Animations → Random Bars",
+      "Ctrl+M twice → slide 1 → Transitions → Random Bars → Apply To All",
+      "Ctrl+D twice → Design → Random Bars",
+      "Ctrl+M twice → slide 1 → Transitions → Random Bars"
+    ],
+    "correct": 3,
+    "a": "Ctrl+M twice → slide 1 → Transitions → Random Bars",
+    "w": "After inserting both slides, reselect the first thumbnail. Expand the transition gallery and choose Random Bars. Leave Apply To All untouched.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Align the icon on slide 2 to the left edge of the slide. Which command works?",
+    "options": [
+      "Home → Align Text Left",
+      "Select the icon → Align to Slide → Align Left",
+      "Select the icon → Align Center",
+      "View → Slide Sorter"
+    ],
+    "correct": 1,
+    "a": "Select the icon → Align to Slide → Align Left",
+    "w": "Select the icon on slide 2. Open Align on the object’s Format tab, choose Align to Slide, then Align Left. Text alignment changes only the text inside an object.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Apply the Arcs motion path to the icon on slide 4. Where do you go?",
+    "options": [
+      "Transitions → Arcs",
+      "Insert → Shapes → Arc",
+      "Select the icon → Animations → Add Animation → Motion Paths → Arcs",
+      "Animations → Entrance → Fly In"
+    ],
+    "correct": 2,
+    "a": "Select the icon → Animations → Add Animation → Motion Paths → Arcs",
+    "w": "Open slide 4 and select the icon first. Expand the animation gallery and scroll to Motion Paths. Preview to check that the icon moves along a curve.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Make slide 6 advance automatically after four seconds. Which setting controls this?",
+    "options": [
+      "Transitions → Advance Slide → After → 00:04.00",
+      "Transitions → Duration → 04.00",
+      "Animations → Delay → 04.00",
+      "Slide Show → Loop continuously"
+    ],
+    "correct": 0,
+    "a": "Transitions → Advance Slide → After → 00:04.00",
+    "w": "Select slide 6. In Transitions → Timing, check After and enter four seconds. Duration sets how long the transition effect lasts. Clear On Mouse Click only if early manual advancement should be disabled.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Which command changes the selected slide to Content with Caption?",
+    "options": [
+      "Design → Themes",
+      "Insert → Text Box",
+      "View → Notes Page",
+      "Slides group → Layout → Content with Caption"
+    ],
+    "correct": 3,
+    "a": "Slides group → Layout → Content with Caption",
+    "w": "On the ribbon you showed, use Design → Slides → Layout. Many installations put Slides on Home. Select the requested slide first. Its number was missing from the report.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "PowerPoint",
+    "q": "Which view plays the presentation inside a window without taking over the full screen?",
+    "options": [
+      "Normal View",
+      "Reading View",
+      "Slide Sorter View",
+      "Presenter View"
+    ],
+    "correct": 1,
+    "a": "Reading View",
+    "w": "Reading View plays the presentation in a window. Normal View is the main editing workspace, and Slide Sorter shows a grid of thumbnails. The key word is “plays.”",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  }
+], $=s=>document.getElementById(s), tags=['All',...new Set(data.map(x=>x.group)),'Check wording'];
+let grouped=true,pos=0;try{pos=Number(localStorage.getItem('ct101.v3.reviewPosition'))||0}catch{}
+let size=5
+try{if(localStorage.getItem('ct101.v3.reviewSize')==='10')size=10}catch{}
+$('size').value=size
+function starts(){
+ const pages=[0]
+ while(data.length-pages.at(-1)>size){
+  const left=data.length-pages.at(-1)
+  if(left<10)break
+  pages.push(pages.at(-1)+Math.min(size,left-5))
+ }
+ return pages
+}
+function setStart(i){return starts().filter(s=>s<=i).pop()||0}
+function end(){return starts().find(s=>s>pos)||data.length}
+pos=setStart(pos)
+let cat='All',missed=false,only=false,marks=new Set()
+try{marks=new Set(JSON.parse(localStorage.ct101photosV3||'[]'))}catch{}
+const make=(p,t,x)=>{let e=document.createElement(t);p.append(e);e.textContent=x||'';return e}
+for(let i=1;i<=4;i++)make($('photo'),'option','Message '+i).value=i
+for(let t of tags)make($('topics'),'button',t).onclick=()=>{cat=t;draw()}
+function counts(){$('saved').textContent='Saved ('+marks.size+')';$('saved').setAttribute('aria-pressed',only)}
+const keyName='ct101.v3.review.answers.v3'
+let answers={}
+try{answers=JSON.parse(localStorage.getItem(keyName)||'{}')||{}}catch{}
+const wrong=i=>answers[i]!==undefined&&answers[i]!==data[i].correct
+function score(){
+ const done=data.filter((d,i)=>answers[i]!==undefined).length
+ const errors=data.filter((d,i)=>wrong(i)).length
+ $('score').textContent=(done-errors)+' correct · '+done+' of '+data.length+' answered'
+ $('retry').textContent='Missed ('+errors+')'
+ $('retry').setAttribute('aria-pressed',missed)
+ $('reset').disabled=!done
+ try{localStorage.setItem(keyName,JSON.stringify(answers))}catch{}
+}
+function draw(){
+ score()
+ counts()
+ $('step').hidden=$('walk').hidden=!grouped
+ $('filters').hidden=grouped||missed
+ $('stats').hidden=false
+ $('view').hidden=missed
+ if(missed)$('filters').hidden=false
+ $('topics').hidden=missed
+ $('search').parentElement.hidden=missed
+ $('view').textContent=grouped?'Browse all questions':'Review in sets'
+ $('size').hidden=!grouped
+ $('prev').disabled=pos===0
+ $('next').textContent=end()===data.length?'First set':'Next →'
+ $('reveal').textContent='Show answers'
+ $('position').textContent='Questions '+(pos+1)+'–'+end()+' of '+data.length
+ $('progress').value=end()
+ for(let btn of $('topics').children)btn.setAttribute('aria-pressed',btn.textContent===cat)
+ let key=$('search').value.toLowerCase().trim(),ref=$('photo').value,root=$('cards'),last='',n=0
+ root.replaceChildren()
+ data.forEach((d,i)=>{
+ if(missed ? !wrong(i) : grouped ? (i<pos||i>=end()) : only&&!marks.has(i)||ref&&!d.ref.split(', ').includes(ref)||cat!=='All'&&cat!==d.group&&!(cat==='Check wording'&&d.flag)||![d.q,d.a,d.w,d.c,d.out,d.group,...d.options].join(' ').toLowerCase().includes(key))return
+ if(last!==d.ref){last=d.ref;make(root,'h2','Message '+last+' · '+['12:00','12:01','12:03','12:08'][last-1]+' PM')}
+ n++
+ const card=make(root,'div');card.className='quiz'
+ const meta=make(card,'div');meta.className='meta'
+ make(meta,'span',String(i+1).padStart(2,'0')+' · '+d.group)
+ make(meta,'span',d.source)
+ const title=make(card,'h3',d.q);title.id='question-'+i
+ if(d.prompt)make(card,'pre',d.prompt).className='prompt'
+ const list=make(card,'div');list.className='opts'
+ list.setAttribute('role','group');list.setAttribute('aria-labelledby',title.id)
+ const message=make(card,'div');message.setAttribute('aria-live','polite')
+ const a=make(message,'article')
+ const letter=j=>String.fromCharCode(65+j)
+ const buttons=d.options.map((text,j)=>{
+   let button=make(list,'button');button.className='opt'
+   make(button,'span',letter(j)).className='k'
+   make(button,'span',text)
+   button.onclick=()=>{
+     if(answers[i]!==undefined)return
+     answers[i]=j;paint();score()
+   }
+   return button
+ })
+ function paint(reveal=false){
+   let pick=answers[i],answered=pick!==undefined,visible=answered||reveal
+   buttons.forEach((button,j)=>{
+     button.disabled=visible
+     button.classList.toggle('right',visible&&j===d.correct)
+     button.classList.toggle('wrong',j===pick&&pick!==d.correct)
+     button.querySelector('.mark')?.remove()
+     if(visible&&(j===d.correct||j===pick))make(button,'span',j===d.correct?'✓':'✕').className='mark'
+   })
+   a.replaceChildren();a.hidden=!visible
+   if(!visible)return
+   if(answered&&pick!==d.correct){
+     make(a,'strong','Incorrect. You chose '+letter(pick)+'.').className='bad'
+     make(a,'br')
+   }
+   make(a,'strong',(answered&&pick===d.correct?'Correct! ':'Correct answer · ')+letter(d.correct)+' — '+d.options[d.correct])
+   if(d.flag){make(a,'br');make(a,'em','Check wording')}
+
+   make(a,'p',d.w)
+   if(d.c){make(a,'pre',d.c);make(a,'pre','OUTPUT\n'+d.out)}
+ }
+ card.reveal=paint
+ paint()
+ let f=make(card,'footer')
+ const again=make(f,'button','Try again')
+ again.hidden=answers[i]===undefined
+ again.onclick=()=>{delete answers[i];paint();score();again.hidden=true;buttons[0].focus()}
+ for(const btn of buttons)btn.addEventListener('click',()=>{again.hidden=false})
+ let b=make(f,'button')
+
+ function label(){b.textContent=marks.has(i)?'Saved ✓':'Save for later';b.setAttribute('aria-pressed',marks.has(i))}
+ label();b.onclick=()=>{marks.has(i)?marks.delete(i):marks.add(i);try{localStorage.ct101photosV3=JSON.stringify([...marks])}catch{}label();counts();if(only&&!grouped&&!missed)draw()}
+ })
+ $('stats').textContent=missed&&!n?'No missed questions. Tap Missed to return.':n?n+' of '+data.length+' questions':'No matches. Try clearing the filters or saving a question.'
+}
+$('search').oninput=$('photo').onchange=draw
+let previousGroup=true
+$('retry').onclick=()=>{
+ if(!missed){previousGroup=grouped;grouped=false;missed=true}
+ else{missed=false;grouped=previousGroup}
+ draw()
+}
+$('reset').onclick=()=>{
+ if(!confirm('Clear your quiz answers and score? Saved questions will stay.'))return
+ answers={};missed=false;grouped=true;move(0)
+}
+$('saved').onclick=()=>{only=!only;draw()}
+$('view').onclick=()=>{grouped=!grouped;draw()}
+$('reveal').onclick=()=>{
+ const reveal=$('reveal').textContent==='Show answers'
+ document.querySelectorAll('.quiz').forEach(card=>card.reveal(reveal))
+ $('reveal').textContent=reveal?'Hide answers':'Show answers'
+}
+function move(to){
+ pos=setStart(to)
+ try{localStorage.setItem('ct101.v3.reviewPosition',pos)}catch{}
+ draw();window.scrollTo(0,0)
+}
+$('size').onchange=()=>{
+ size=Number($('size').value)
+ try{localStorage.setItem('ct101.v3.reviewSize',size)}catch{}
+ move(pos)
+}
+$('prev').onclick=()=>move(pos-1)
+$('next').onclick=()=>move(end()===data.length?0:end())
+draw()
+</script></html>
