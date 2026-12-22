@@ -1,0 +1,995 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT101 · Review Before Exam · V2</title>
+<script>{const t=localStorage.getItem('ct101.theme');if(t==='"light"'||t==='"dark"')document.documentElement.dataset.theme=JSON.parse(t)}</script>
+
+<style>
+
+:root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--muted:#5d6b78;--line:#dde3e8;--accent:#2952cc;--accent-soft:#d5e0fc;--on:#fff;
+
+--good:#15803d;--good-soft:#bfe8cc;--bad:#b91c1c;--bad-soft:#f9c9c9;--warn:#b45309;--warn-soft:#fdf1e2;--code:#0f172a;--codefg:#e2e8f0}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#263770;--on:#0b1216;
+
+--good:#4ade80;--good-soft:#17472e;--bad:#f87171;--bad-soft:#5a1f1f;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}}
+
+:root[data-theme="dark"]{--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#263770;--on:#0b1216;
+
+--good:#4ade80;--good-soft:#17472e;--bad:#f87171;--bad-soft:#5a1f1f;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}
+
+:root[data-theme="light"]{color-scheme:light}
+
+
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#182f37;font:16px/1.5 "Segoe UI",Arial,sans-serif}main,header>div{max-width:890px;margin:auto;padding:22px}header{background:#102e36;color:white;border-bottom:4px solid #73e0be}header>div{padding-block:26px}h1{margin:4px 0;font-size:clamp(30px,5vw,44px);letter-spacing:-.045em;line-height:1.2}header p{margin:9px 0 0;color:#d0e4e3;font-size:15px}small{font-weight:700;letter-spacing:.12em;font-size:12px;color:#8ee7cb}nav,aside{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px;align-items:center}button,input,select{font:inherit;font-size:14px;padding:9px 12px;border:1px solid #c8d3d0;color:inherit;border-radius:8px;background:white}button,summary,select{cursor:pointer}button{font-weight:600}button[aria-pressed=true]{background:#125e55;color:white;border-color:#125e55}input{flex:1;min-width:130px}button:hover{border-color:#125e55}h2{font-size:21px;margin:23px 0 10px;letter-spacing:-.03em}details{background:white;border:1px solid #dce2dd;border-radius:12px;margin:9px 0;break-inside:avoid}summary{display:flex;gap:13px;align-items:baseline;padding:15px 18px;list-style:none;font-weight:650}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:20px;line-height:1;margin-left:auto;font-weight:400;color:#247369}details[open] summary:after{content:'−'}summary b{font:600 13px Consolas,monospace;color:#57717a}article{padding:0 20px 16px 49px}article strong{color:#006452;font-size:17px}article p{margin:5px 0 0;color:#42555c;white-space:pre-line;font-size:15px}em{font:600 12px "Segoe UI",sans-serif;color:#8e4b07;background:#fff0d2;border-radius:4px;padding:2px 6px;display:inline-block;margin-top:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102e36;color:#e7fff7;padding:15px;font:15px/1.55 Consolas,monospace;margin:12px 0 0;border-radius:8px 8px 0 0}pre+pre{background:#e6f4ee;color:#134e42;margin:0;border-radius:0 0 8px 8px;font-size:14px}footer,#stats{font-size:13px;color:#526968}footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px}footer button{padding:5px 10px;font-size:13px}a{color:#126359}section{font-size:14px;margin:30px 0}section a{display:inline-block;padding:3px 9px 3px 0}
+@media(max-width:570px){main,header>div{padding:15px}button,input,select{padding:8px 9px}input{font-size:16px;width:100%;flex-basis:100%}article{padding:0 13px 12px}summary{padding:13px;gap:8px}pre{font-size:14px}nav{gap:5px}aside button{flex:auto}}
+@media print{nav,aside,footer button,#stats{display:none}header,pre,pre+pre,header p{color:black;background:white}details{break-inside:avoid}summary:after{display:none}main{padding:0}}
+body{background:var(--bg);color:var(--fg)}
+header,button,input,select,details{background:var(--card);color:var(--fg);border-color:var(--line)}
+small,a,summary:after,summary b{color:var(--accent)}
+header p,article p,footer,#stats,#position{color:var(--muted)}
+article strong{color:var(--good)}em{background:var(--warn-soft);color:var(--warn)}
+button[aria-pressed=true],#next{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+#walk{display:flex;justify-content:space-between;gap:6px;align-items:center;margin:18px 0}
+#position{font-size:14px;font-weight:600}progress{width:100%;height:9px;accent-color:var(--accent)}
+[hidden]{display:none!important}#view{margin-bottom:15px}
+#walk button{min-width:80px}summary{font-size:17px}header a{text-decoration:none}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;white-space:pre-wrap}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.opt.sel,.opt.right,.opt.wrong{border-width:2.5px;font-weight:600}
+.opt.right .k{background:var(--good);border-color:var(--good);color:var(--on)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--on)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+
+.quiz{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.quiz h3{font-size:17px;margin:6px 0 14px;line-height:1.4}
+.quiz .opt{font-size:15px;line-height:1.45;align-items:center;overflow-wrap:anywhere}
+.quiz .opt:disabled{opacity:1}
+.quiz .opt:disabled:not(.right):not(.wrong){color:var(--muted);border-color:var(--line)}
+.quiz article{padding:12px 0 0}
+.quiz article strong{white-space:pre-wrap;overflow-wrap:anywhere}.quiz .bad{color:var(--bad)}
+.meta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.quiz pre.prompt{margin:0 0 12px;border-radius:8px}
+#results{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0}
+#score{margin-right:auto;font-weight:600;font-size:14px}
+#results button{font-size:13px;padding:6px 9px}
+#retry[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:var(--on)}
+.opt .mark{margin-left:auto;font-weight:bold}
+@media(max-width:570px){.quiz{padding:12px}.quiz .opt{padding:9px;gap:7px}.meta{font-size:12px}#score{width:100%}}
+</style>
+<header><div><small><a href="index.html">← CT101 home</a> &nbsp; / &nbsp; <a href="review-before-exam.html">Version 1</a> &nbsp; / &nbsp; VERSION 2</small><h1>Review Before Exam · V2</h1><p>41 questions from 4 new photos. Choose an answer for instant feedback. Practice choices fill gaps in the photos.</p></div></header>
+<main><button id="view">Browse all questions</button>
+<select id="size" aria-label="Questions per set"><option value="5">5 per set</option><option value="10">10 per set</option></select>
+<div id="results"><span id="score" role="status"></span><button id="retry" aria-pressed="false">Missed (0)</button><button id="reset">Reset quiz</button></div><div id="step"><div id="position" aria-live="polite"></div><progress id="progress" max="41"></progress></div>
+<div id="filters" hidden><nav id="topics" aria-label="Topic"></nav>
+<aside><input id="search" type="search" aria-label="Search" placeholder="Search questions, answers or code"><select id="photo" aria-label="Filter by photo"><option value="">All photos</option></select><button id="saved" aria-pressed="false">Saved (0)</button></aside>
+<div id="stats" aria-live="polite"></div></div><div id="cards"></div>
+<div id="walk"><button id="prev">← Back</button><button id="reveal">Show answers</button><button id="next">Next →</button></div>
+<section><h2>Study notes</h2>Questions follow the four photos in order. Practice choices and examples fill gaps in the reports. Amber notes explain uncertain wording. The PowerPoint shortcuts here are for Windows.<br>
+<a href="https://docs.python.org/3/library/idle.html">Python IDLE</a>
+<a href="https://support.microsoft.com/en-gb/powerpoint/create-and-present-a-custom-show">Custom shows</a>
+<a href="https://support.microsoft.com/en-us/powerpoint/training/animate-text-or-objects">Animation order</a>
+<a href="https://support.microsoft.com/en-us/office/graphics-visuals/create-a-vertical-block-list">SmartArt lists</a></section></main>
+<script>
+const data=[
+  {
+    "ref": "1",
+    "group": "AI & data",
+    "q": "Which field studies the moral values and principles that guide how AI systems are designed, developed and used?",
+    "options": [
+      "Prompt Engineering",
+      "Prompt",
+      "Data Cleaning",
+      "AI Ethics"
+    ],
+    "correct": 3,
+    "a": "AI Ethics",
+    "w": "Ethics concerns right and wrong. Prompt engineering focuses on instructions, while data cleaning improves data quality.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Photo choices"
+  },
+  {
+    "ref": "2",
+    "group": "Python",
+    "q": "Which line adds 12 and 8 directly and displays 20?",
+    "options": [
+      "print(\"12\" + \"8\")",
+      "print(12 + 8)",
+      "print(12, 8)",
+      "print(\"12 + 8\")"
+    ],
+    "correct": 1,
+    "a": "print(12 + 8)",
+    "w": "Use numbers without quotes. Adding two strings joins the text into 128. The original values were missing, so these are examples.",
+    "c": "print(12 + 8)",
+    "out": "20",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "PowerPoint",
+    "q": "Where can you insert a smiley face as a shape on the selected slide?",
+    "options": [
+      "Home → Layout",
+      "Design → Themes",
+      "Insert → Shapes → Basic Shapes → Smiley Face",
+      "Insert → SmartArt → Cycle"
+    ],
+    "correct": 2,
+    "a": "Insert → Shapes → Basic Shapes → Smiley Face",
+    "w": "Select the target slide and drag to draw the shape. For exact centering, use Align to Slide, then Align Center and Align Middle.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "PowerPoint",
+    "q": "With a slide thumbnail selected, which Windows shortcut duplicates the slide?",
+    "options": [
+      "Ctrl+D",
+      "Ctrl+M",
+      "Ctrl+N",
+      "Ctrl+S"
+    ],
+    "correct": 0,
+    "a": "Ctrl+D",
+    "w": "Ctrl+D copies the selected slide and its contents. Ctrl+M inserts a new slide.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "PowerPoint",
+    "q": "Which tab changes the effect seen when moving to the next slide?",
+    "options": [
+      "Animations",
+      "View",
+      "Design",
+      "Transitions"
+    ],
+    "correct": 3,
+    "a": "Transitions",
+    "w": "Select the destination slide, open Transitions and choose an effect. Animations control individual objects.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "Python",
+    "q": "Which line asks for an age and stores it as a whole number?",
+    "options": [
+      "age = input(\"Age: \")",
+      "age = int(input(\"Age: \"))",
+      "age = print(\"Age: \")",
+      "age = int(\"Age: \")"
+    ],
+    "correct": 1,
+    "a": "age = int(input(\"Age: \"))",
+    "w": "input returns text. int converts a whole-number response to an integer. If the task only asks for text input, input alone is enough.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "PowerPoint",
+    "q": "Which command inserts a new slide after the selected thumbnail?",
+    "options": [
+      "Home → New Slide (Ctrl+M)",
+      "File → New (Ctrl+N)",
+      "Home → Layout",
+      "Insert → Text Box"
+    ],
+    "correct": 0,
+    "a": "Home → New Slide (Ctrl+M)",
+    "w": "Select the thumbnail first. Press Ctrl+M once for each new slide required.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "Python",
+    "q": "Which line prints the entire list, including the square brackets?",
+    "options": [
+      "print(items[0])",
+      "print(len(items))",
+      "print(items)",
+      "print(*items)"
+    ],
+    "correct": 2,
+    "a": "print(items)",
+    "w": "Printing the list itself preserves the brackets. Unpacking with * prints the items separately.",
+    "c": "items = [3, 6, 9]\nprint(items)",
+    "out": "[3, 6, 9]",
+    "prompt": "items = [3, 6, 9]",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "Python",
+    "q": "Which range counts down from 11 through 0, including both ends?",
+    "options": [
+      "range(11, 0, -1)",
+      "range(11, -1, 1)",
+      "range(0, 12)",
+      "range(11, -1, -1)"
+    ],
+    "correct": 3,
+    "a": "range(11, -1, -1)",
+    "w": "The step is −1. Python excludes the stop value, so stopping at −1 includes 0.",
+    "c": "for i in range(11, -1, -1):\n    print(i)",
+    "out": "11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\n0",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "PowerPoint",
+    "q": "Which key ends a running slide show and returns to editing?",
+    "options": [
+      "F5",
+      "Esc",
+      "Enter",
+      "B"
+    ],
+    "correct": 1,
+    "a": "Esc",
+    "w": "Esc exits a slide show. B temporarily blacks out the screen. The photo only recalled “exit,” so this assumes a running slide show.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "2",
+    "group": "AI & data",
+    "q": "All information generated by AI is accurate.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": 1,
+    "a": "False",
+    "w": "A model can produce convincing errors. Check important claims against reliable sources.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "True / False"
+  },
+  {
+    "ref": "2",
+    "group": "AI & data",
+    "q": "Which pairing correctly matches the task to a machine learning method?",
+    "options": [
+      "Regression → forecast tomorrow’s temperature",
+      "Regression → choose a navigation route",
+      "Classification → predict an exact house price",
+      "Regression → label an email as spam or legitimate"
+    ],
+    "correct": 0,
+    "a": "Regression → forecast tomorrow’s temperature",
+    "w": "Regression estimates a number, such as temperature. Predicting rain versus no rain would be classification. The fourth choice was missing and is a practice option.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Adapted choices"
+  },
+  {
+    "ref": "3",
+    "group": "Python",
+    "q": "Which line correctly defines a Python function with two parameters?",
+    "options": [
+      "function add(a, b):",
+      "def add(a, b)",
+      "def add(a, b):",
+      "def add[a, b]:"
+    ],
+    "correct": 2,
+    "a": "def add(a, b):",
+    "w": "Use def, the function name, parentheses and a colon. Indent the body. The photo only specifies a function, so addition is an example.",
+    "c": "def add(a, b):\n    return a + b\n\nprint(add(4, 3))",
+    "out": "7",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "Python",
+    "q": "Which loop prints 1, 2 and 3 on separate lines?",
+    "options": [
+      "for i in range(3):\n    print(i)",
+      "for i in range(1, 4):\n    print(i)",
+      "for i in range(1, 3):\n    print(i)",
+      "for i in range(3, 1):\n    print(i)"
+    ],
+    "correct": 1,
+    "a": "for i in range(1, 4):\n    print(i)",
+    "w": "For this practice example, start at 1 and stop before 4.",
+    "c": "for i in range(1, 4):\n    print(i)",
+    "out": "1\n2\n3",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "How do you apply an animation to an existing drawing on a specific slide?",
+    "options": [
+      "Select the slide → Transitions",
+      "Design → Variants",
+      "View → Slide Master",
+      "Select the drawing → Animations → choose an effect"
+    ],
+    "correct": 3,
+    "a": "Select the drawing → Animations → choose an effect",
+    "w": "Open the specified slide and select the actual object. Use Add Animation to keep an existing effect when adding another.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "You duplicate a selected slide three times. How many identical slides are there including the original?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "6"
+    ],
+    "correct": 0,
+    "a": "4",
+    "w": "Select the thumbnail and press Ctrl+D three times. Each press adds one copy.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Which feature creates a named presentation using only selected slides from the current file?",
+    "options": [
+      "Slide Master",
+      "Slide Sorter",
+      "Custom Slide Show",
+      "Rehearse Timings"
+    ],
+    "correct": 2,
+    "a": "Custom Slide Show",
+    "w": "Slide Show → Custom Slide Show → Custom Shows → New. Enter the name, choose the slides, click Add, then OK and Close.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Which ribbon tab switches among Normal, Outline View and Slide Sorter?",
+    "options": [
+      "Home",
+      "View",
+      "Review",
+      "Design"
+    ],
+    "correct": 1,
+    "a": "View",
+    "w": "Use View → Presentation Views. The photo did not specify a particular target view.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "Python",
+    "q": "Which line multiplies two numbers and displays the result?",
+    "options": [
+      "print(6 ** 4)",
+      "print(\"6 * 4\")",
+      "print(6 + 4)",
+      "print(6 * 4)"
+    ],
+    "correct": 3,
+    "a": "print(6 * 4)",
+    "w": "A single asterisk multiplies. Two asterisks raise a number to a power. The numbers here are examples.",
+    "c": "print(6 * 4)",
+    "out": "24",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "Python",
+    "q": "Which statement prints the exact text Hello World! without quotation marks?",
+    "options": [
+      "print(\"Hello World!\")",
+      "print(Hello World!)",
+      "print(\"hello world!\")",
+      "print(\"Hello\", \"World\")"
+    ],
+    "correct": 0,
+    "a": "print(\"Hello World!\")",
+    "w": "Copy capitalization, spaces and punctuation exactly. The screenshot did not include the actual requested text.",
+    "c": "print(\"Hello World!\")",
+    "out": "Hello World!",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "AI & data",
+    "q": "Why do AI ethics matter?",
+    "options": [
+      "To guarantee zero errors",
+      "To make models train faster",
+      "To protect rights and promote fairness and accountability",
+      "To remove human oversight"
+    ],
+    "correct": 2,
+    "a": "To protect rights and promote fairness and accountability",
+    "w": "Ethical principles help people identify harms, reduce unfair bias and take responsibility for decisions.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "Python",
+    "q": "What does IDLE stand for in Python?",
+    "options": [
+      "Interactive Data Logic Editor",
+      "Integrated Development and Learning Environment",
+      "Integrated Design and Language Engine",
+      "Internal Desktop Learning Editor"
+    ],
+    "correct": 1,
+    "a": "Integrated Development and Learning Environment",
+    "w": "IDLE provides an interactive shell and an editor for Python programs.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "PowerPoint",
+    "q": "Which color represents Entrance effects in the animation gallery?",
+    "options": [
+      "Red",
+      "Yellow",
+      "Blue",
+      "Green"
+    ],
+    "correct": 3,
+    "a": "Green",
+    "w": "Entrance is green, Emphasis is yellow and Exit is red.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "3",
+    "group": "AI & data",
+    "q": "Which Google generative AI model family can understand and generate text?",
+    "options": [
+      "Gemini",
+      "ChatGPT",
+      "Claude",
+      "Llama"
+    ],
+    "correct": 0,
+    "a": "Gemini",
+    "w": "Gemini is Google’s model family. This question refers to a generative AI model. Google Docs is a word processor.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "AI & data",
+    "q": "An AI algorithm can analyze behavior data to identify patterns and predict how people may act.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": 0,
+    "a": "True",
+    "w": "For example, recommendations can use viewing history. Predictions do not imply human-like understanding. The original wording was uncertain.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "True / False"
+  },
+  {
+    "ref": "4",
+    "group": "AI & data",
+    "q": "What type of value does regression typically predict?",
+    "options": [
+      "A continuous number",
+      "A category label",
+      "A computer virus"
+    ],
+    "correct": 0,
+    "a": "A continuous number",
+    "w": "House price and temperature are numeric targets. Classification predicts categories.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Adapted choices"
+  },
+  {
+    "ref": "4",
+    "group": "Python",
+    "q": "Which filename uses the usual extension for C source code?",
+    "options": [
+      "main.cpp",
+      "main.py",
+      "main.c",
+      "main.exe"
+    ],
+    "correct": 2,
+    "a": "main.c",
+    "w": "The extension .c indicates C source code. The photo mentioned C and .c without a full question.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "AI & data",
+    "q": "Which is an example of model output in a classification task?",
+    "options": [
+      "The test dataset",
+      "A predicted class such as “spam”",
+      "The database holding training data"
+    ],
+    "correct": 1,
+    "a": "A predicted class such as “spam”",
+    "w": "The model receives input and produces a prediction. Testing evaluates predictions. The screenshot did not preserve the full question, so this is a practice reconstruction.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Adapted choices"
+  },
+  {
+    "ref": "4",
+    "group": "AI & data",
+    "q": "Which component of an AI agent collects and interprets information from the environment?",
+    "options": [
+      "Action",
+      "Memory",
+      "Learning",
+      "Perception"
+    ],
+    "correct": 3,
+    "a": "Perception",
+    "w": "Sensors collect signals. Perception turns them into usable observations. Actuators carry out actions.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "AI & data",
+    "q": "What describes a simple reflex agent?",
+    "options": [
+      "Applies condition–action rules to the current observation",
+      "Keeps an internal model of hidden states",
+      "Maximizes a utility score",
+      "Plans a path to a future goal"
+    ],
+    "correct": 0,
+    "a": "Applies condition–action rules to the current observation",
+    "w": "A thermostat illustrates the rule “if the temperature falls below the target, turn on heating.”",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "AI & data",
+    "q": "AI relies on human emotions and personal lived experience to make decisions.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": 1,
+    "a": "False",
+    "w": "AI can learn from data and feedback, sometimes called experience in machine learning. That does not require human emotions.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "True / False"
+  },
+  {
+    "ref": "4",
+    "group": "AI & data",
+    "q": "Which approach finds existing information in stored documents rather than generating a new response from scratch?",
+    "options": [
+      "Clustering",
+      "Regression",
+      "Information retrieval",
+      "Image generation"
+    ],
+    "correct": 2,
+    "a": "Information retrieval",
+    "w": "Retrieval finds existing material. Generation produces new content. A single system can combine both. The exact term was unclear in the photo.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "PowerPoint",
+    "q": "Create a custom show containing slides 1, 4 and 7. Which sequence saves it without starting the show?",
+    "options": [
+      "View → Slide Sorter → select slides → Close",
+      "Slide Show → Custom Slide Show → Custom Shows → New → select 1, 4, 7 → Add → OK → Close",
+      "Slide Show → From Current Slide → Esc",
+      "Design → Slide Size → Custom"
+    ],
+    "correct": 1,
+    "a": "Slide Show → Custom Slide Show → Custom Shows → New → select 1, 4, 7 → Add → OK → Close",
+    "w": "Use the requested show name. Keep the default if instructed. Confirm the order in the right-hand list before clicking OK.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "PowerPoint",
+    "q": "Which shortcut starts the slide show from the current slide?",
+    "options": [
+      "F5",
+      "Esc",
+      "Ctrl+M",
+      "Shift+F5"
+    ],
+    "correct": 3,
+    "a": "Shift+F5",
+    "w": "F5 starts from the beginning. The report refers generally to switching show modes, so this is a related practice question.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "PowerPoint",
+    "q": "With a thumbnail selected, which pair adds a new slide and then duplicates it?",
+    "options": [
+      "Ctrl+M, then Ctrl+D",
+      "Ctrl+D, then Ctrl+M",
+      "Ctrl+N, then Ctrl+S",
+      "Ctrl+C, then Ctrl+M"
+    ],
+    "correct": 0,
+    "a": "Ctrl+M, then Ctrl+D",
+    "w": "Ctrl+M inserts a slide. Ctrl+D duplicates whatever is selected, so keep the slide thumbnail selected.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "PowerPoint",
+    "q": "How can you make the last animation play first?",
+    "options": [
+      "Transitions → Apply To All",
+      "Reverse the slides in Slide Sorter",
+      "Animations → Animation Pane → drag the last effect to the top",
+      "Set the duration to zero"
+    ],
+    "correct": 2,
+    "a": "Animations → Animation Pane → drag the last effect to the top",
+    "w": "Select the last effect in the pane and drag it above the first, or repeatedly choose Move Earlier. Duration controls speed.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "PowerPoint",
+    "q": "How do you insert a picture from Documents and center it on the slide?",
+    "options": [
+      "Design → Format Background → Picture",
+      "Insert → Pictures → This Device → Documents → Insert, then Align Center and Align Middle",
+      "Insert → Icons → Documents",
+      "View → Slide Master → Themes"
+    ],
+    "correct": 1,
+    "a": "Insert → Pictures → This Device → Documents → Insert, then Align Center and Align Middle",
+    "w": "Select the inserted picture. Under Picture Format → Align, choose Align to Slide. Apply both horizontal and vertical alignment.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "PowerPoint",
+    "q": "How do you add a smiley face to just the requested slide?",
+    "options": [
+      "Insert → Chart → Pie",
+      "Design → Themes",
+      "View → Slide Master → Shapes",
+      "Select the slide → Insert → Shapes → Smiley Face → draw"
+    ],
+    "correct": 3,
+    "a": "Select the slide → Insert → Shapes → Smiley Face → draw",
+    "w": "Use Normal view for a shape that belongs on one slide. Drag the shape into position.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": false,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "PowerPoint",
+    "q": "Where do you insert a vertical list SmartArt graphic without entering text?",
+    "options": [
+      "Insert → SmartArt → List → choose the requested vertical layout → OK",
+      "Home → Bullets → Vertical",
+      "Design → Themes → List",
+      "Insert → Table → One Column"
+    ],
+    "correct": 0,
+    "a": "Insert → SmartArt → List → choose the requested vertical layout → OK",
+    "w": "Select the target slide first. Choose the requested vertical list design and leave the placeholders empty. The exact layout name was not recorded.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "PowerPoint",
+    "q": "Where do you change the presentation theme to Organic?",
+    "options": [
+      "Home → Layout",
+      "Transitions → Organic",
+      "Design → Themes → More → Organic",
+      "Design → Slide Size"
+    ],
+    "correct": 2,
+    "a": "Design → Themes → More → Organic",
+    "w": "Open the full Themes gallery and hover over thumbnails to read the theme names. Organic is the likely name from the Arabic spelling.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Practice choices"
+  },
+  {
+    "ref": "4",
+    "group": "Python",
+    "q": "Which of these is a programming language commonly compiled into machine code?",
+    "options": [
+      "HTML",
+      "C++",
+      "CSS",
+      "JSON"
+    ],
+    "correct": 1,
+    "a": "C++",
+    "w": "C++ is a programming language. A compiler such as g++ translates the source. If asked for a compiler itself, choose a compiler name. The original stem was incomplete.",
+    "c": "",
+    "out": "",
+    "prompt": "",
+    "flag": true,
+    "source": "Practice choices"
+  }
+], $=s=>document.getElementById(s), tags=['All',...new Set(data.map(x=>x.group)),'Check wording'];
+let grouped=true,pos=0;try{pos=Number(localStorage.getItem('ct101.v2.reviewPosition'))||0}catch{}
+let size=5
+try{if(localStorage.getItem('ct101.v2.reviewSize')==='10')size=10}catch{}
+$('size').value=size
+function starts(){
+ const pages=[0]
+ while(data.length-pages.at(-1)>size){
+  const left=data.length-pages.at(-1)
+  if(left<10)break
+  pages.push(pages.at(-1)+Math.min(size,left-5))
+ }
+ return pages
+}
+function setStart(i){return starts().filter(s=>s<=i).pop()||0}
+function end(){return starts().find(s=>s>pos)||data.length}
+pos=setStart(pos)
+let cat='All',missed=false,only=false,marks=new Set()
+try{marks=new Set(JSON.parse(localStorage.ct101photosV2||'[]'))}catch{}
+const make=(p,t,x)=>{let e=document.createElement(t);p.append(e);e.textContent=x||'';return e}
+for(let i=1;i<=4;i++)make($('photo'),'option','Photo '+i).value=i
+for(let t of tags)make($('topics'),'button',t).onclick=()=>{cat=t;draw()}
+function counts(){$('saved').textContent='Saved ('+marks.size+')';$('saved').setAttribute('aria-pressed',only)}
+const keyName='ct101.v2.review.answers.v2'
+let answers={}
+try{answers=JSON.parse(localStorage.getItem(keyName)||'{}')||{}}catch{}
+const wrong=i=>answers[i]!==undefined&&answers[i]!==data[i].correct
+function score(){
+ const done=data.filter((d,i)=>answers[i]!==undefined).length
+ const errors=data.filter((d,i)=>wrong(i)).length
+ $('score').textContent=(done-errors)+' correct · '+done+' of '+data.length+' answered'
+ $('retry').textContent='Missed ('+errors+')'
+ $('retry').setAttribute('aria-pressed',missed)
+ $('reset').disabled=!done
+ try{localStorage.setItem(keyName,JSON.stringify(answers))}catch{}
+}
+function draw(){
+ score()
+ counts()
+ $('step').hidden=$('walk').hidden=!grouped
+ $('filters').hidden=grouped||missed
+ $('stats').hidden=false
+ $('view').hidden=missed
+ if(missed)$('filters').hidden=false
+ $('topics').hidden=missed
+ $('search').parentElement.hidden=missed
+ $('view').textContent=grouped?'Browse all questions':'Review in sets'
+ $('size').hidden=!grouped
+ $('prev').disabled=pos===0
+ $('next').textContent=end()===data.length?'First set':'Next →'
+ $('reveal').textContent='Show answers'
+ $('position').textContent='Questions '+(pos+1)+'–'+end()+' of '+data.length
+ $('progress').value=end()
+ for(let btn of $('topics').children)btn.setAttribute('aria-pressed',btn.textContent===cat)
+ let key=$('search').value.toLowerCase().trim(),ref=$('photo').value,root=$('cards'),last='',n=0
+ root.replaceChildren()
+ data.forEach((d,i)=>{
+ if(missed ? !wrong(i) : grouped ? (i<pos||i>=end()) : only&&!marks.has(i)||ref&&!d.ref.split(', ').includes(ref)||cat!=='All'&&cat!==d.group&&!(cat==='Check wording'&&d.flag)||![d.q,d.a,d.w,d.c,d.out,d.group,...d.options].join(' ').toLowerCase().includes(key))return
+ if(last!==d.ref){last=d.ref;make(root,'h2','Photo '+last+' of 4')}
+ n++
+ const card=make(root,'div');card.className='quiz'
+ const meta=make(card,'div');meta.className='meta'
+ make(meta,'span',String(i+1).padStart(2,'0')+' · '+d.group)
+ make(meta,'span',d.source)
+ const title=make(card,'h3',d.q);title.id='question-'+i
+ if(d.prompt)make(card,'pre',d.prompt).className='prompt'
+ const list=make(card,'div');list.className='opts'
+ list.setAttribute('role','group');list.setAttribute('aria-labelledby',title.id)
+ const message=make(card,'div');message.setAttribute('aria-live','polite')
+ const a=make(message,'article')
+ const letter=j=>String.fromCharCode(65+j)
+ const buttons=d.options.map((text,j)=>{
+   let button=make(list,'button');button.className='opt'
+   make(button,'span',letter(j)).className='k'
+   make(button,'span',text)
+   button.onclick=()=>{
+     if(answers[i]!==undefined)return
+     answers[i]=j;paint();score()
+   }
+   return button
+ })
+ function paint(reveal=false){
+   let pick=answers[i],answered=pick!==undefined,visible=answered||reveal
+   buttons.forEach((button,j)=>{
+     button.disabled=visible
+     button.classList.toggle('right',visible&&j===d.correct)
+     button.classList.toggle('wrong',j===pick&&pick!==d.correct)
+     button.querySelector('.mark')?.remove()
+     if(visible&&(j===d.correct||j===pick))make(button,'span',j===d.correct?'✓':'✕').className='mark'
+   })
+   a.replaceChildren();a.hidden=!visible
+   if(!visible)return
+   if(answered&&pick!==d.correct){
+     make(a,'strong','Incorrect. You chose '+letter(pick)+'.').className='bad'
+     make(a,'br')
+   }
+   make(a,'strong',(answered&&pick===d.correct?'Correct! ':'Correct answer · ')+letter(d.correct)+' — '+d.options[d.correct])
+   if(d.flag){make(a,'br');make(a,'em','Check wording')}
+
+   make(a,'p',d.w)
+   if(d.c){make(a,'pre',d.c);make(a,'pre','OUTPUT\n'+d.out)}
+ }
+ card.reveal=paint
+ paint()
+ let f=make(card,'footer')
+ const again=make(f,'button','Try again')
+ again.hidden=answers[i]===undefined
+ again.onclick=()=>{delete answers[i];paint();score();again.hidden=true;buttons[0].focus()}
+ for(const btn of buttons)btn.addEventListener('click',()=>{again.hidden=false})
+ let b=make(f,'button')
+
+ function label(){b.textContent=marks.has(i)?'Saved ✓':'Save for later';b.setAttribute('aria-pressed',marks.has(i))}
+ label();b.onclick=()=>{marks.has(i)?marks.delete(i):marks.add(i);try{localStorage.ct101photosV2=JSON.stringify([...marks])}catch{}label();counts();if(only&&!grouped&&!missed)draw()}
+ })
+ $('stats').textContent=missed&&!n?'No missed questions. Tap Missed to return.':n?n+' of '+data.length+' questions':'No matches. Try clearing the filters or saving a question.'
+}
+$('search').oninput=$('photo').onchange=draw
+let previousGroup=true
+$('retry').onclick=()=>{
+ if(!missed){previousGroup=grouped;grouped=false;missed=true}
+ else{missed=false;grouped=previousGroup}
+ draw()
+}
+$('reset').onclick=()=>{
+ if(!confirm('Clear your quiz answers and score? Saved questions will stay.'))return
+ answers={};missed=false;grouped=true;move(0)
+}
+$('saved').onclick=()=>{only=!only;draw()}
+$('view').onclick=()=>{grouped=!grouped;draw()}
+$('reveal').onclick=()=>{
+ const reveal=$('reveal').textContent==='Show answers'
+ document.querySelectorAll('.quiz').forEach(card=>card.reveal(reveal))
+ $('reveal').textContent=reveal?'Hide answers':'Show answers'
+}
+function move(to){
+ pos=setStart(to)
+ try{localStorage.setItem('ct101.v2.reviewPosition',pos)}catch{}
+ draw();window.scrollTo(0,0)
+}
+$('size').onchange=()=>{
+ size=Number($('size').value)
+ try{localStorage.setItem('ct101.v2.reviewSize',size)}catch{}
+ move(pos)
+}
+$('prev').onclick=()=>move(pos-1)
+$('next').onclick=()=>move(end()===data.length?0:end())
+draw()
+</script></html>
