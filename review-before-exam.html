@@ -1,0 +1,805 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT101 · Review Before Exam</title>
+<script>{const t=localStorage.getItem('ct101.theme');if(t==='"light"'||t==='"dark"')document.documentElement.dataset.theme=JSON.parse(t)}</script>
+
+<style>
+
+:root{--bg:#f4f6f8;--card:#fff;--fg:#16202a;--muted:#5d6b78;--line:#dde3e8;--accent:#2952cc;--accent-soft:#d5e0fc;--on:#fff;
+
+--good:#15803d;--good-soft:#bfe8cc;--bad:#b91c1c;--bad-soft:#f9c9c9;--warn:#b45309;--warn-soft:#fdf1e2;--code:#0f172a;--codefg:#e2e8f0}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#263770;--on:#0b1216;
+
+--good:#4ade80;--good-soft:#17472e;--bad:#f87171;--bad-soft:#5a1f1f;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}}
+
+:root[data-theme="dark"]{--bg:#0e1318;--card:#161d24;--fg:#e4eaf0;--muted:#97a5b2;--line:#28323c;--accent:#7c9cf5;--accent-soft:#263770;--on:#0b1216;
+
+--good:#4ade80;--good-soft:#17472e;--bad:#f87171;--bad-soft:#5a1f1f;--warn:#f0a94b;--warn-soft:#3a2a14;--code:#0a0f14;color-scheme:dark}
+
+:root[data-theme="light"]{color-scheme:light}
+
+
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#182f37;font:16px/1.5 "Segoe UI",Arial,sans-serif}main,header>div{max-width:890px;margin:auto;padding:22px}header{background:#102e36;color:white;border-bottom:4px solid #73e0be}header>div{padding-block:26px}h1{margin:4px 0;font-size:clamp(30px,5vw,44px);letter-spacing:-.045em;line-height:1.2}header p{margin:9px 0 0;color:#d0e4e3;font-size:15px}small{font-weight:700;letter-spacing:.12em;font-size:12px;color:#8ee7cb}nav,aside{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px;align-items:center}button,input,select{font:inherit;font-size:14px;padding:9px 12px;border:1px solid #c8d3d0;color:inherit;border-radius:8px;background:white}button,summary,select{cursor:pointer}button{font-weight:600}button[aria-pressed=true]{background:#125e55;color:white;border-color:#125e55}input{flex:1;min-width:130px}button:hover{border-color:#125e55}h2{font-size:21px;margin:23px 0 10px;letter-spacing:-.03em}details{background:white;border:1px solid #dce2dd;border-radius:12px;margin:9px 0;break-inside:avoid}summary{display:flex;gap:13px;align-items:baseline;padding:15px 18px;list-style:none;font-weight:650}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:20px;line-height:1;margin-left:auto;font-weight:400;color:#247369}details[open] summary:after{content:'−'}summary b{font:600 13px Consolas,monospace;color:#57717a}article{padding:0 20px 16px 49px}article strong{color:#006452;font-size:17px}article p{margin:5px 0 0;color:#42555c;white-space:pre-line;font-size:15px}em{font:600 12px "Segoe UI",sans-serif;color:#8e4b07;background:#fff0d2;border-radius:4px;padding:2px 6px;display:inline-block;margin-top:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102e36;color:#e7fff7;padding:15px;font:15px/1.55 Consolas,monospace;margin:12px 0 0;border-radius:8px 8px 0 0}pre+pre{background:#e6f4ee;color:#134e42;margin:0;border-radius:0 0 8px 8px;font-size:14px}footer,#stats{font-size:13px;color:#526968}footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px}footer button{padding:5px 10px;font-size:13px}a{color:#126359}section{font-size:14px;margin:30px 0}section a{display:inline-block;padding:3px 9px 3px 0}
+@media(max-width:570px){main,header>div{padding:15px}button,input,select{padding:8px 9px}input{font-size:16px;width:100%;flex-basis:100%}article{padding:0 13px 12px}summary{padding:13px;gap:8px}pre{font-size:14px}nav{gap:5px}aside button{flex:auto}}
+@media print{nav,aside,footer button,#stats{display:none}header,pre,pre+pre,header p{color:black;background:white}details{break-inside:avoid}summary:after{display:none}main{padding:0}}
+body{background:var(--bg);color:var(--fg)}
+header,button,input,select,details{background:var(--card);color:var(--fg);border-color:var(--line)}
+small,a,summary:after,summary b{color:var(--accent)}
+header p,article p,footer,#stats,#position{color:var(--muted)}
+article strong{color:var(--good)}em{background:var(--warn-soft);color:var(--warn)}
+button[aria-pressed=true],#next{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+#walk{display:flex;justify-content:space-between;gap:6px;align-items:center;margin:18px 0}
+#position{font-size:14px;font-weight:600}progress{width:100%;height:9px;accent-color:var(--accent)}
+[hidden]{display:none!important}#view{margin-bottom:15px}
+#walk button{min-width:80px}summary{font-size:17px}header a{text-decoration:none}
+</style>
+<header><div><small><a href="index.html">← CT101 home</a> &nbsp; / &nbsp; CHAPTERS 3–6</small><h1>Review Before Exam</h1><p>68 questions from 15 photos. Try each set from memory. Tap a question to check it or reveal the whole set. Amber notes flag incomplete wording or conflicting answers.</p></div></header>
+<main><button id="view">Browse all questions</button>
+<select id="size" aria-label="Questions per set"><option value="5">5 per set</option><option value="10">10 per set</option></select>
+<div id="step"><div id="position" aria-live="polite"></div><progress id="progress" max="68"></progress></div>
+<div id="filters" hidden><nav id="topics" aria-label="Topic"></nav>
+<aside><input id="search" type="search" aria-label="Search" placeholder="Search questions, answers or code"><select id="photo" aria-label="Filter by photo"><option value="">All photos</option></select><button id="mode">Show answers</button><button id="saved" aria-pressed="false">Saved (0)</button></aside>
+<div id="stats" aria-live="polite"></div></div><div id="cards"></div>
+<div id="walk"><button id="prev">← Back</button><button id="reveal">Show answer</button><button id="next">Next →</button></div>
+<section><h2>Source checks</h2>These are worked solutions to student recollections. The photo numbers follow the Claude gallery. Examples fill in missing values. PowerPoint steps use the Windows desktop app.<br>
+<a href="https://docs.python.org/3/library/idle.html">Python IDLE</a>
+<a href="https://support.microsoft.com/en-gb/powerpoint/turn-your-mouse-into-a-laser-pointer">Laser pointer</a>
+<a href="https://support.microsoft.com/en-gb/powerpoint/training/add-a-logo-to-your-slides">Slide Master</a>
+<a href="https://support.microsoft.com/en-gb/powerpoint/create-or-delete-a-custom-theme-color">Theme colors</a>
+<a href="https://www.vision2030.gov.sa/en/overview">Saudi Vision 2030</a>
+<a href="https://deepmind.google/blog/competitive-programming-with-alphacode/">AlphaCode</a>
+<a href="https://blog.google/innovation-and-ai/products/io-2025-tools-to-try-globally/">Veo 3</a></section></main>
+<script>
+const data=[
+  {
+    "group": "AI & data",
+    "ref": "1",
+    "q": "What is Saudi Vision 2030?",
+    "a": "Of the visible choices, choose the Saudi strategic plan to strengthen and diversify the economy.",
+    "w": "The plan also covers society and government. The fourth option is missing. Prefer a broader national transformation description if offered.",
+    "c": "",
+    "out": "",
+    "flag": true
+  },
+  {
+    "group": "AI & data",
+    "ref": "1",
+    "q": "Does AI continuously learn from its physical surroundings?",
+    "a": "False as a universal claim.",
+    "w": "A trained model can remain fixed, and software agents may receive purely digital input. A physical learning agent can adapt through real-world feedback. Check the subject and whether the verb is “can” or “always.”",
+    "c": "",
+    "out": "",
+    "flag": true
+  },
+  {
+    "group": "AI & data",
+    "ref": "1",
+    "q": "Which components connect a physical agent to the world?",
+    "a": "Sensors and actuators.",
+    "w": "Sensors observe. Actuators act. A robot camera senses an obstacle and a motor turns the wheels.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "1",
+    "q": "Center a smiley on slide 4, duplicate slide 1 three times, then show a grid.",
+    "a": "Insert the shape first, while slide 4 still has its original number.",
+    "w": "1. Slide 4 → Insert → Shapes → Basic Shapes → Smiley Face. Draw it.\n2. Shape Format → Align → Align to Slide. Choose Align Center, then Align Middle.\n3. Click slide 1’s thumbnail. Press Ctrl+D three times. You now have the original and three copies.\n4. View → Slide Sorter. The original slide 4 is now slide 7.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "2",
+    "q": "Center a smiley on slide 4, duplicate slide 1 three times, then show a grid.",
+    "a": "Insert the shape first, while slide 4 still has its original number.",
+    "w": "1. Slide 4 → Insert → Shapes → Basic Shapes → Smiley Face. Draw it.\n2. Shape Format → Align → Align to Slide. Choose Align Center, then Align Middle.\n3. Click slide 1’s thumbnail. Press Ctrl+D three times. You now have the original and three copies.\n4. View → Slide Sorter. The original slide 4 is now slide 7.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Generative AI",
+    "ref": "2",
+    "q": "What is an AI hallucination?",
+    "a": "A plausible answer that is actually incorrect.",
+    "w": "The first choice appears to contain a typo. The key is that it sounds convincing but is false.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "2",
+    "q": "What is clustering? Can it group customers into segments?",
+    "a": "Yes. Customer segmentation is a typical clustering example.",
+    "w": "Clustering is unsupervised learning. It groups similar records without predefined class labels, such as customers with similar shopping habits.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "2",
+    "q": "Does a machine learn from experience or operating system updates?",
+    "a": "Experience.",
+    "w": "Examples and feedback help a model improve.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "2",
+    "q": "Does Shift select nonconsecutive slides on Windows?",
+    "a": "False. Hold Ctrl and click each separate thumbnail.",
+    "w": "Shift-click selects a continuous range from the first selected slide through the last.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "2",
+    "q": "Add nine new slides.",
+    "a": "Select a thumbnail and press Ctrl+M nine times.",
+    "w": "Nine new slides increase the existing count by nine.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "2",
+    "q": "Add two slides and apply a transition to slide 3.",
+    "a": "Click a thumbnail, press Ctrl+M twice, then click slide 3.",
+    "w": "Transitions → choose the effect. Leave Apply to All alone.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "2",
+    "q": "Fix the variable @age and display 18.",
+    "a": "Use age in both places.",
+    "w": "A Python name may start with a letter or underscore. The @ symbol is invalid here.",
+    "c": "age = 18\nprint(age)",
+    "out": "18",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "2",
+    "q": "Use a for loop from 0 through 9.",
+    "a": "Use range(10) or range(0, 10).",
+    "w": "The stop is excluded. If the instruction literally specifies range(0, 9), the last value will be 8.",
+    "c": "for i in range(10):\n    print(i)",
+    "out": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+    "flag": true
+  },
+  {
+    "group": "Python",
+    "ref": "2",
+    "q": "Is 30 even or odd? What about 25?",
+    "a": "30 is even. 25 is odd.",
+    "w": "The % operator returns the remainder. The value of 25 % 2 itself is 1. Change N to 25 to run the other branch.",
+    "c": "N = 30\nif N % 2 == 0:\n    print(\"Number is even\")\nelse:\n    print(\"Number is odd\")",
+    "out": "Number is even",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "2",
+    "q": "Subtract 105 from 150.",
+    "a": "45",
+    "w": "The number after “from” goes first.",
+    "c": "print(150 - 105)",
+    "out": "45",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "2",
+    "q": "Change the presentation’s theme colors to Blue.",
+    "a": "Design → Variants → More (down arrow) → Colors → Blue.",
+    "w": "Choose the named palette. Changing an individual shape fill only affects that shape.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Generative AI",
+    "ref": "3",
+    "q": "True or false? Generative AI has no inherent fact-checking mechanism.",
+    "a": "True in the course sense.",
+    "w": "Generation alone cannot guarantee factual accuracy. Extra tools can check claims against sources.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "4",
+    "q": "What does print(\"Python\") display?",
+    "a": "Python, without quotation marks.",
+    "w": "The first photo obscures part of the line. Straight quotes inside parentheses work. If the line really reads print\"(Python\") or uses curly quotes as delimiters, expect SyntaxError.",
+    "c": "print(\"Python\")",
+    "out": "Python",
+    "flag": true
+  },
+  {
+    "group": "AI & data",
+    "ref": "4",
+    "q": "Which agent weighs the desirability of outcomes and maximizes overall benefit?",
+    "a": "Utility-based agent.",
+    "w": "It scores alternatives. A goal-based agent checks whether an outcome reaches a target.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "4",
+    "q": "Who holds ethical responsibility for AI decisions?",
+    "a": "Humans and institutions remain accountable.",
+    "w": "Ethical AI means developing and using AI responsibly, with fairness, privacy, transparency and accountability. Protecting personal data safeguards privacy and human rights.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "5",
+    "q": "What flowchart shape represents Sum = A + B?",
+    "a": "Rectangle.",
+    "w": "A rectangle represents processing. A parallelogram represents input or output. A diamond represents a decision.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "5",
+    "q": "Which agent uses more than what it currently sees?",
+    "a": "Model-based reflex agent.",
+    "w": "It keeps an internal state from past observations. Think of a robot vacuum remembering rooms it has visited.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Generative AI",
+    "ref": "5",
+    "q": "Which Google model generates video?",
+    "a": "Veo 3.",
+    "w": "Veo is the video model. AlphaCode is associated with programming.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "5",
+    "q": "How do you write a for loop? Example using 0 through 9.",
+    "a": "Use range(10) or range(0, 10).",
+    "w": "The stop is excluded. If the instruction literally specifies range(0, 9), the last value will be 8.",
+    "c": "for i in range(10):\n    print(i)",
+    "out": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+    "flag": true
+  },
+  {
+    "group": "Python",
+    "ref": "5",
+    "q": "How do you define and call a function?",
+    "a": "Use def. Here is a practice example.",
+    "w": "This photo names only the topic. Photo 10 gives the specific task.",
+    "c": "def myfunction(m, n):\n    calc = m + n\n    print(calc)\n\nmyfunction(5, 7)",
+    "out": "12",
+    "flag": false
+  },
+  {
+    "group": "Generative AI",
+    "ref": "6",
+    "q": "What is the function of generative AI?",
+    "a": "Produce new content.",
+    "w": "Other outputs include text, images, audio and video.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Generative AI",
+    "ref": "6",
+    "q": "Which AI system can generate code?",
+    "a": "AlphaCode.",
+    "w": "Other outputs include text, images, audio and video.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "6",
+    "q": "Which category is missing from Entrance, Emphasis and Motion Paths?",
+    "a": "Exit.",
+    "w": "Photo 6 omits Exit. Photo 8 omits Emphasis. Entrance brings an object in, Emphasis highlights it, Exit removes it and Motion Paths move it. A transition occurs between slides.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "6",
+    "q": "Why protect personal data?",
+    "a": "To safeguard privacy and human rights.",
+    "w": "Ethical AI means developing and using AI responsibly, with fairness, privacy, transparency and accountability. Protecting personal data safeguards privacy and human rights.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "6",
+    "q": "Which programming language joins Python and C?",
+    "a": "Ruby.",
+    "w": "Assembly is a low-level example. Ruby and Python are high-level languages.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "6",
+    "q": "What data exposes a model to patterns during training?",
+    "a": "Training data.",
+    "w": "The learning process is training. Training data is the material used. Updating the operating system is unrelated.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Generative AI",
+    "ref": "6",
+    "q": "Which prompting technique includes a few examples?",
+    "a": "Few-shot prompting.",
+    "w": "Zero-shot gives no examples. One-shot gives one. Few-shot gives several.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "6",
+    "q": "Must an agent in a static environment constantly adapt to changes while it thinks?",
+    "a": "False.",
+    "w": "Static means the environment stays unchanged during deliberation. Dynamic means it can keep changing.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "6",
+    "q": "True or false? AI in education aims to replace teachers.",
+    "a": "False. It supports teachers.",
+    "w": "The two photos reverse the wording. Personalized practice and feedback are examples of support.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "6",
+    "q": "Which environment best suits a simple reflex agent?",
+    "a": "Fully observable and deterministic is the expected pair.",
+    "w": "A simple reflex agent applies a rule to the current observation alone. The key is that the observation contains enough information to choose an action. Determinism is a helpful simplification.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "6",
+    "q": "Give an example of clustering.",
+    "a": "Customer segmentation.",
+    "w": "Clustering is unsupervised learning. It groups similar records without predefined class labels, such as customers with similar shopping habits.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "6",
+    "q": "Can clustering group similar customers into segments?",
+    "a": "True.",
+    "w": "Clustering is unsupervised learning. It groups similar records without predefined class labels, such as customers with similar shopping habits.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "7",
+    "q": "Must an agent in a static environment constantly adapt to changes while it thinks?",
+    "a": "False.",
+    "w": "Static means the environment stays unchanged during deliberation. Dynamic means it can keep changing.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "7",
+    "q": "True or false? AI in education aims to replace teachers.",
+    "a": "False. It supports teachers.",
+    "w": "The two photos reverse the wording. Personalized practice and feedback are examples of support.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "7",
+    "q": "Which environment best suits a simple reflex agent?",
+    "a": "Fully observable and deterministic is the expected pair.",
+    "w": "A simple reflex agent applies a rule to the current observation alone. The key is that the observation contains enough information to choose an action. Determinism is a helpful simplification.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "7",
+    "q": "Give an example of clustering.",
+    "a": "Customer segmentation.",
+    "w": "Clustering is unsupervised learning. It groups similar records without predefined class labels, such as customers with similar shopping habits.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "7",
+    "q": "Can clustering group similar customers into segments?",
+    "a": "True.",
+    "w": "Clustering is unsupervised learning. It groups similar records without predefined class labels, such as customers with similar shopping habits.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "7",
+    "q": "Must every if statement have an else?",
+    "a": "False. The else branch is optional.",
+    "w": "If the blank asks which branch runs when the condition is false, choose else. An if block can also stand alone, as this example shows.",
+    "c": "if 5 > 2:\n    print(\"Yes\")",
+    "out": "Yes",
+    "flag": true
+  },
+  {
+    "group": "Python",
+    "ref": "7",
+    "q": "What does print(\"Hello World\") display?",
+    "a": "Hello World",
+    "w": "The quotes delimit the string.",
+    "c": "print(\"Hello World\")",
+    "out": "Hello World",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "7",
+    "q": "What goes in the flowchart for the sum of two inputs?",
+    "a": "C  ·  Sum = A + B, inside a rectangle.",
+    "w": "A rectangle represents processing. A parallelogram represents input or output. A diamond represents a decision.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "8",
+    "q": "If N = 25, is N odd or even? What is N % 2?",
+    "a": "Odd. The remainder is 1.",
+    "w": "The arithmetic expression returns a number. The conditional prints the label.",
+    "c": "N = 25\nif N % 2 == 0:\n    print(\"Number is even\")\nelse:\n    print(\"Number is odd\")",
+    "out": "Number is odd",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "8",
+    "q": "Which category is missing from Entrance, Exit and Motion Paths?",
+    "a": "Emphasis.",
+    "w": "Photo 6 omits Exit. Photo 8 omits Emphasis. Entrance brings an object in, Emphasis highlights it, Exit removes it and Motion Paths move it. A transition occurs between slides.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "8",
+    "q": "Which presentation software does the course describe as the most popular?",
+    "a": "Microsoft PowerPoint.",
+    "w": "Photo 15 has different options.",
+    "c": "",
+    "out": "",
+    "flag": true
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "9",
+    "q": "Center a smiley on slide 4, duplicate slide 1 three times, then show a grid.",
+    "a": "Insert the shape first, while slide 4 still has its original number.",
+    "w": "1. Slide 4 → Insert → Shapes → Basic Shapes → Smiley Face. Draw it.\n2. Shape Format → Align → Align to Slide. Choose Align Center, then Align Middle.\n3. Click slide 1’s thumbnail. Press Ctrl+D three times. You now have the original and three copies.\n4. View → Slide Sorter. The original slide 4 is now slide 7.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "10",
+    "q": "What is the default laser pointer color?",
+    "a": "A  ·  Red.",
+    "w": "PowerPoint also offers green and blue. The question asks for the default.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "10",
+    "q": "How do a placeholder and a theme differ?",
+    "a": "A placeholder holds content. A theme controls the overall visual style.",
+    "w": "“Click to add title” is a placeholder. A theme coordinates colors, fonts and effects across slides.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "10",
+    "q": "Define myfunction(m, n) and call it to print a sum.",
+    "a": "Add the two parameters inside the function.",
+    "w": "The call starts at the left margin. The photo leaves the two values open, so 5 and 7 are examples.",
+    "c": "def myfunction(m, n):\n    calc = m + n\n    print(calc)\n\nmyfunction(5, 7)",
+    "out": "12",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "11",
+    "q": "Display the first item in the fruit list.",
+    "a": "apple",
+    "w": "Index 0 gives the first item. Index 1 would give banana.",
+    "c": "fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])",
+    "out": "apple",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "12",
+    "q": "Which type of programming language closely resembles machine code?",
+    "a": "Low-level language.",
+    "w": "Assembly is a low-level example. Ruby and Python are high-level languages.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "12",
+    "q": "Convert the integer 10 to a float.",
+    "a": "10.0  ·  Choice C",
+    "w": "Python is case-sensitive. Use lowercase float. Literal Float(10) raises NameError unless Float has been defined. A script needs print to display the result.",
+    "c": "print(float(10))",
+    "out": "10.0",
+    "flag": true
+  },
+  {
+    "group": "AI & data",
+    "ref": "12",
+    "q": "Is gathering enough relevant information called data cleaning?",
+    "a": "False. That is data collection.",
+    "w": "Cleaning comes afterward. It handles duplicates, errors and missing values.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "12",
+    "q": "True or false? Entrance animations appear in green.",
+    "a": "True.",
+    "w": "Photo 6 omits Exit. Photo 8 omits Emphasis. Entrance brings an object in, Emphasis highlights it, Exit removes it and Motion Paths move it. A transition occurs between slides.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "12",
+    "q": "What is ethical AI?",
+    "a": "Developing and using AI responsibly and fairly.",
+    "w": "Ethical AI means developing and using AI responsibly, with fairness, privacy, transparency and accountability. Protecting personal data safeguards privacy and human rights.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "AI & data",
+    "ref": "13",
+    "q": "True or false? AI enhances education and supports teachers instead of replacing them.",
+    "a": "True.",
+    "w": "The two photos reverse the wording. Personalized practice and feedback are examples of support.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "14",
+    "q": "How long is “King Saud University”?",
+    "a": "20 characters including spaces, or 18 letters.",
+    "w": "Use len(name) for the length. Remove spaces only if the task specifies letters alone.",
+    "c": "name = \"King Saud University\"\nprint(len(name))\nprint(len(name.replace(\" \", \"\")))",
+    "out": "20\n18",
+    "flag": true
+  },
+  {
+    "group": "Python",
+    "ref": "14",
+    "q": "Convert the integer 10 to a float.",
+    "a": "10.0  ·  Choice C",
+    "w": "Python is case-sensitive. Use lowercase float. Literal Float(10) raises NameError unless Float has been defined. A script needs print to display the result.",
+    "c": "print(float(10))",
+    "out": "10.0",
+    "flag": true
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "14",
+    "q": "Put the KSU logo on every slide using Slide Master.",
+    "a": "View → Slide Master → select the large parent thumbnail at the top.",
+    "w": "Insert → Pictures → This Device → Documents → select the KSU logo → Insert. Resize and position it. Choose Slide Master → Close Master View. Check the title and content slides. If a second master is used, repeat there.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "14",
+    "q": "What are the four animation categories? Is Entrance green?",
+    "a": "Entrance (green), Emphasis (yellow), Exit (red), Motion Paths. Yes.",
+    "w": "Photo 6 omits Exit. Photo 8 omits Emphasis. Entrance brings an object in, Emphasis highlights it, Exit removes it and Motion Paths move it. A transition occurs between slides.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "14",
+    "q": "Only a is defined. What happens at print(b)?",
+    "a": "NameError",
+    "w": "Python reports that the name b is undefined. Assign b first or print(a) if a was intended.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "Python",
+    "ref": "14",
+    "q": "If a = 15 and b = 20, what does a == b evaluate to?",
+    "a": "False",
+    "w": "One equals sign assigns. Two compare. A bare comparison in a script displays nothing, so print it to see the value.",
+    "c": "a = 15\nb = 20\nprint(a == b)",
+    "out": "False",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "15",
+    "q": "Which view is purely for displaying the presentation?",
+    "a": "B  ·  Slide Show view.",
+    "w": "Normal is for editing. Slide Sorter is for rearranging. Presenter View gives the speaker notes and controls.",
+    "c": "",
+    "out": "",
+    "flag": false
+  },
+  {
+    "group": "PowerPoint",
+    "ref": "15",
+    "q": "Which is a presentation graphics application among Word, Pages and Keynote?",
+    "a": "C · Apple Keynote.",
+    "w": "Of Word, Pages and Keynote, only Keynote is a presentation app. The separate question about the most popular program expects PowerPoint.",
+    "c": "",
+    "out": "",
+    "flag": true
+  },
+  {
+    "group": "Python",
+    "ref": "15",
+    "q": "What does IDLE stand for?",
+    "a": "C  ·  Integrated Development and Learning Environment.",
+    "w": "This is the Python editor and interactive shell.",
+    "c": "",
+    "out": "",
+    "flag": false
+  }
+], $=s=>document.getElementById(s), tags=['All',...new Set(data.map(x=>x.group)),'Check wording'];
+let grouped=true,pos=0;try{pos=Number(localStorage.getItem('ct101.reviewPosition'))||0}catch{}
+let size=5
+try{if(localStorage.getItem('ct101.reviewSize')==='10')size=10}catch{}
+$('size').value=size
+function setStart(i){
+ const last=Math.max(0,Math.floor((data.length-5)/size)*size)
+ return Math.min(last,Math.floor(Math.max(0,i)/size)*size)
+}
+function end(){return pos+size+5>data.length?data.length:pos+size}
+pos=setStart(pos)
+let cat='All',show=false,only=false,marks=new Set()
+try{marks=new Set(JSON.parse(localStorage.ct101photos||'[]'))}catch{}
+const make=(p,t,x)=>{let e=document.createElement(t);p.append(e);e.textContent=x||'';return e}
+for(let i=1;i<=15;i++)make($('photo'),'option','Photo '+i).value=i
+for(let t of tags)make($('topics'),'button',t).onclick=()=>{cat=t;draw()}
+function counts(){$('saved').textContent='Saved ('+marks.size+')';$('saved').setAttribute('aria-pressed',only)}
+function draw(){
+ counts()
+ $('step').hidden=$('walk').hidden=!grouped
+ $('filters').hidden=grouped
+ $('view').textContent=grouped?'Browse all questions':'Review in sets'
+ $('size').hidden=!grouped
+ $('prev').disabled=pos===0
+ $('next').textContent=end()===data.length?'Restart':'Next →'
+ $('reveal').textContent='Show all'
+ $('position').textContent='Questions '+(pos+1)+'–'+end()+' of '+data.length
+ $('progress').value=end()
+ for(let btn of $('topics').children)btn.setAttribute('aria-pressed',btn.textContent===cat)
+ let key=$('search').value.toLowerCase().trim(),ref=$('photo').value,root=$('cards'),last='',n=0
+ root.replaceChildren()
+ data.forEach((d,i)=>{
+ if(grouped ? (i<pos||i>=end()) : only&&!marks.has(i)||ref&&!d.ref.split(', ').includes(ref)||cat!=='All'&&cat!==d.group&&!(cat==='Check wording'&&d.flag)||![d.q,d.a,d.w,d.c,d.out,d.group].join(' ').toLowerCase().includes(key))return
+ if(last!==d.ref){last=d.ref;make(root,'h2','Photo '+last+' of 15')}
+ n++
+ let card=make(root,'details'),s=make(card,'summary');card.open=!grouped&&show
+ if(grouped)card.ontoggle=()=>{if(card.isConnected)$('reveal').textContent=root.querySelector('details:not([open])')?'Show all':'Hide all'}
+ make(s,'b',String(i+1).padStart(2,'0'));make(s,'span',d.q)
+ let a=make(card,'article')
+ make(a,'strong',d.a)
+ if(d.flag){make(a,'br');make(a,'em','Check wording')}
+ make(a,'p',d.w)
+ if(d.c){make(a,'pre',d.c);make(a,'pre','OUTPUT\n'+d.out)}
+ let f=make(a,'footer');make(f,'span',(d.ref.includes(',')?'Photos ':'Photo ')+d.ref+' · '+d.group)
+ let b=make(f,'button')
+ function label(){b.textContent=marks.has(i)?'Saved ✓':'Save for later';b.setAttribute('aria-pressed',marks.has(i))}
+ label();b.onclick=()=>{marks.has(i)?marks.delete(i):marks.add(i);try{localStorage.ct101photos=JSON.stringify([...marks])}catch{}label();counts();if(only&&!grouped)draw()}
+ })
+ $('stats').textContent=n?n+' of 68 questions':'No matches. Try clearing the filters or saving a question.'
+}
+$('search').oninput=$('photo').onchange=draw
+$('mode').onclick=()=>{show=!show;document.querySelectorAll('details').forEach(e=>e.open=show);$('mode').textContent=show?'Hide answers':'Show answers'}
+$('saved').onclick=()=>{only=!only;draw()}
+$('view').onclick=()=>{grouped=!grouped;draw()}
+$('reveal').onclick=()=>{
+ const open=!!document.querySelector('#cards details:not([open])')
+ document.querySelectorAll('#cards details').forEach(c=>c.open=open)
+}
+function move(to){
+ pos=setStart(to)
+ try{localStorage.setItem('ct101.reviewPosition',pos)}catch{}
+ draw();window.scrollTo(0,0)
+}
+$('size').onchange=()=>{
+ size=Number($('size').value)
+ try{localStorage.setItem('ct101.reviewSize',size)}catch{}
+ move(pos)
+}
+$('prev').onclick=()=>move(pos-size)
+$('next').onclick=()=>move(end()===data.length?0:end())
+draw()
+</script></html>

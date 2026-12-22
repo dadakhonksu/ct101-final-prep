@@ -87,6 +87,8 @@ table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:6px 8px;
     <button data-v="mistakes">Mistakes</button>
     <button data-v="sheet">Cheat sheet</button>
     <button data-v="search">Search · بحث</button>
+    <a id="local-review" hidden href="review-before-exam.html" style="color:var(--accent);padding:7px 12px;font-size:14px;font-weight:600;text-decoration:none">Review Before Exam</a>
+    <script>if(location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)) document.getElementById('local-review').hidden=false</script>
   </nav>
   <span style="flex:1"></span>
   <span id="clock" class="timer"></span>
